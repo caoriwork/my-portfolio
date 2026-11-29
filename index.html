@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="事務職27年・バックオフィス業務18年以上の実務経験を活かした、資料・スライド・図解制作。業務整理・マニュアル作成、LP・広告クリエイティブ制作にも対応します。" name="description"/>
+<meta content="事務職27年・バックオフィス業務18年以上の実務経験を活かした、資料・スライド・図解制作。LINE公式アカウントの構築・運用サポート（Lステップ・エルメ）、業務整理・マニュアル作成、LP・広告クリエイティブ制作にも対応します。" name="description"/>
 <title>Caori | Portfolio</title>
 <meta content="Caori | Portfolio" property="og:title"/>
 <meta content="業務がわかるから、伝わる資料がつくれる。実務経験を活かした資料・スライド・図解制作。" property="og:description"/>
@@ -137,7 +137,7 @@ header.on-navy .nav-links a.active::after{background:var(--gold)}
 
 /* service */
 .service{background:var(--paper)}
-.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .svc{background:#fff;padding:44px 32px 48px;border-top:2px solid var(--gold);box-shadow:0 2px 24px rgba(27,42,65,.04)}
 .svc-num{font-family:var(--serif);font-size:30px;color:var(--gold);display:block;margin-bottom:20px}
 .svc-title{font-family:var(--mincho);font-size:clamp(18px,1.9vw,21px);word-break:keep-all;font-weight:500;letter-spacing:.05em;margin-bottom:6px}
@@ -197,7 +197,7 @@ header.on-navy .nav-links a.active::after{background:var(--gold)}
 .ad-gallery-note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:28px;}
 
 /* tools */
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .tl-cat{font-family:var(--serif);font-size:19px;letter-spacing:.1em;color:var(--navy);margin-bottom:26px;padding-bottom:16px;border-bottom:1px solid var(--gold);display:inline-block}
 .tl-list{display:flex;flex-direction:column;gap:15px}
 .tl-list span{font-size:15.5px;letter-spacing:.04em;color:var(--ink)}
@@ -286,6 +286,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 .subpage-content .ad-gallery{margin-top:20px}
 .subpage-back{display:inline-block;margin-top:25px;color:var(--gold);font-size:14px}
 @media(max-width:768px){.category-grid{grid-template-columns:1fr}.category-preview{height:190px}.subpage-header .nav-links{display:flex}.subpage-content{padding:30px 0 80px}.subpage-intro{padding:55px 0 10px}}
+/* wide category tile (LINE Setup & Operation) */
+.category-tile-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.category-tile-wide .category-preview{height:auto;min-height:270px}
+.category-tile-wide .category-tile-body{display:flex;flex-direction:column;justify-content:center;padding:36px 40px}
+.category-tile-wide .category-tile-body h3,.category-tile-wide .category-tile-body p{word-break:auto-phrase}
+.category-tools{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 22px}
+.category-tools span{font-size:11.5px;letter-spacing:.06em;color:var(--gold);border:1px solid var(--line);padding:5px 13px;line-height:1.6}
+@media(max-width:768px){.category-tile-wide{grid-template-columns:1fr}.category-tile-wide .category-preview{height:190px;min-height:0}.category-tile-wide .category-tile-body{padding:28px 30px 32px}}
 </style>
 </head>
 <body>
@@ -341,13 +349,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 <div class="wrap">
 <div class="sec-head reveal"><span class="sec-en">Works</span><span class="sec-ja">制作・作品例</span></div>
 <article class="case reveal"><div class="case-img natural"><img alt="請求業務チェック体制の改善提案書" loading="lazy" src="work/images/ppt-gallery/billing-01.jpg"/></div><div class="case-body"><p class="case-label">Featured Case 01｜Business Document</p><h3>請求業務チェック体制の改善提案<br/><small>実務経験をもとにした改善事例（社名などは伏せています）</small></h3><dl><dt>目的</dt><dd>上司に改善策を提案し、導入の判断をしてもらう</dd><dt>課題</dt><dd>確認漏れが多く、担当者によって確認のやり方がばらばらだった</dd><dt>工夫</dt><dd>AIを活用してチェック用のスプレッドシートを作り、確認の手順を統一。上司が判断しやすいよう、課題・改善策・導入後の効果を1つの資料にまとめました。</dd><dt>結果</dt><dd><strong>誤請求が月平均2件から0件に。</strong>確認にかかる作業時間も短縮されました。</dd></dl><div class="case-links"><a class="work-link" href="work/teiansyo.html">提案資料を見る <span class="arrow">→</span></a></div></div></article>
-<article class="case reverse reveal"><div class="case-img"><img alt="ヘアサロン「Natural Beauty Salon」のLP制作サンプル" loading="lazy" src="work/images/lp_natural_beauty_salon.webp"/></div><div class="case-body"><p class="case-label">Featured Case 02｜Landing Page × LINE</p><h3>ヘアサロンの新規予約LP<br/><small>架空店舗の制作サンプル</small></h3><dl><dt>目的</dt><dd>はじめてのお客様の来店予約を増やす</dd><dt>課題</dt><dd>よくある構成と言葉のままでは、ほかのサロンとの違いが伝わらない</dd><dt>工夫</dt><dd>話の軸を「乾かすだけで決まる髪」の1本に絞り、悩み → 理由 → 実例 → 予約の流れで構成。初回オファーを最初の画面に置き、スマホでは予約ボタンを画面下に固定しました。</dd><dt>デザイン</dt><dd>見出しに明朝体と縦書きを使い、落ち着いた日本のサロンらしさを表現しました。</dd><dt>LINE連動</dt><dd>LINEリッチメニューも同じ世界観でデザインし、LP → 友だち追加 → 予約までの流れがつながるように考えました。</dd></dl><div class="case-links"><a class="work-link" href="works-lp.html">LP作品を見る <span class="arrow">→</span></a><a class="work-link" href="works-line-richmenu.html">リッチメニューを見る <span class="arrow">→</span></a></div></div></article>
+<article class="case reverse reveal"><div class="case-img"><img alt="ヘアサロン「Natural Beauty Salon」のLP制作サンプル" loading="lazy" src="work/images/lp_natural_beauty_salon.webp"/></div><div class="case-body"><p class="case-label">Featured Case 02｜Landing Page × LINE</p><h3>ヘアサロンの新規予約LP<br/><small>架空店舗の制作サンプル</small></h3><dl><dt>目的</dt><dd>はじめてのお客様の来店予約を増やす</dd><dt>課題</dt><dd>よくある構成と言葉のままでは、ほかのサロンとの違いが伝わらない</dd><dt>工夫</dt><dd>話の軸を「乾かすだけで決まる髪」の1本に絞り、悩み → 理由 → 実例 → 予約の流れで構成。初回オファーを最初の画面に置き、スマホでは予約ボタンを画面下に固定しました。</dd><dt>デザイン</dt><dd>見出しに明朝体と縦書きを使い、落ち着いた日本のサロンらしさを表現しました。</dd><dt>LINE連動</dt><dd>LPとLINE公式アカウントのデザインを統一し、友だち追加から予約までの導線を設計・構築しました。予約機能や自動配信の設定・動作検証も行っています。</dd></dl><div class="case-links"><a class="work-link" href="works-lp.html">LP作品を見る <span class="arrow">→</span></a><a class="work-link" href="works-line-salon.html">LINE構築事例を見る <span class="arrow">→</span></a></div></div></article>
 <p class="works-sub reveal">カテゴリー別の作品一覧</p>
 <div class="category-grid">
 <a class="category-tile reveal" href="works-slides.html"><div class="category-preview"><img alt="承認フローの図解スライド" loading="lazy" src="work/images/work-approval-flow.webp"/><img alt="業務改善の効果をまとめたスライド" loading="lazy" src="work/images/work-improvement-effect.webp"/></div><div class="category-tile-body"><p class="work-cat">Presentation &amp; Slide Design</p><h3>資料・スライド・図解制作</h3><p>セミナー資料、業務フロー、データ比較、各種図解など。</p><span class="category-action">作品一覧を見る →</span></div></a>
 <a class="category-tile reveal" href="works-documents.html"><div class="category-preview"><img alt="業務改善提案書" loading="lazy" src="work/images/work-teiansyo.jpg"/><img alt="Instagram運用マニュアル" loading="lazy" src="work/images/work-instagram-manual.jpg"/></div><div class="category-tile-body"><p class="work-cat">Business Documents</p><h3>業務資料・マニュアル</h3><p>業務改善提案書、運用マニュアルなど。</p><span class="category-action">作品一覧を見る →</span></div></a>
 <a class="category-tile reveal" href="works-ads.html"><div class="category-preview"><img alt="スキンケア商品の広告バナー" loading="lazy" src="work/images/ad_lumea-a.webp"/><img alt="Instagramカルーセル投稿制作" loading="lazy" src="work/images/instagram/vol20/1.png"/></div><div class="category-tile-body"><p class="work-cat">Advertising &amp; Banner Design</p><h3>SNS・広告デザイン</h3><p>広告・バナー・SNS向けクリエイティブの制作例。</p><span class="category-action">作品一覧を見る →</span></div></a>
 <a class="category-tile reveal" href="works-lp.html"><div class="category-preview"><img alt="ヘアサロンのLP制作サンプル" loading="lazy" src="work/images/lp_natural_beauty_salon.webp"/><img alt="自作ポートフォリオサイト" loading="lazy" src="work/images/portfolio-website-preview.webp"/></div><div class="category-tile-body"><p class="work-cat">Landing Page</p><h3>LP・Webデザイン</h3><p>サービスや店舗の魅力を伝えるLP制作サンプル。</p><span class="category-action">作品一覧を見る →</span></div></a>
+<a class="category-tile category-tile-wide reveal" href="works-line.html"><div class="category-preview"><img alt="美容サロンのLINE公式アカウント表示イメージ" loading="lazy" src="work/images/line-richmenu-salon-mockup.webp"/><img alt="スイーツカフェのLINE公式アカウント表示イメージ" loading="lazy" src="work/images/line-richmenu-cafe-mockup.webp"/></div><div class="category-tile-body"><p class="work-cat">LINE Setup &amp; Operation</p><h3>LINE公式アカウント構築・運用</h3><p>架空店舗を想定した自主制作の構築事例。予約・アンケート導線や自動配信の設定から、運用計画・分析まで。</p><div class="category-tools"><span>LINE公式アカウント</span><span>Lステップ</span><span>エルメ</span></div><span class="category-action">構築事例を見る →</span></div></a>
 </div>
 </div>
 </section>
@@ -364,15 +373,21 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 </div>
 <div class="svc reveal">
 <span class="svc-num">02</span>
+<h3 class="svc-title">LINE公式アカウント<wbr/>構築・運用サポート</h3>
+<p class="svc-sub">LINE Setup &amp; Operation Support</p>
+<ul class="svc-list"><li>基本設定・リッチメニュー制作</li><li>予約・アンケート導線、自動配信の設定</li><li>既存アカウントの配信設定・運用管理</li><li>データ集計・改善提案のサポート</li></ul>
+</div>
+<div class="svc reveal">
+<span class="svc-num">03</span>
 <h3 class="svc-title">業務整理・<wbr/>バックオフィス支援</h3>
 <p class="svc-sub">Operations &amp; Back Office</p>
 <ul class="svc-list"><li>業務フロー整理・マニュアル作成</li><li>タスク・スケジュール管理</li><li>メール対応・各種事務サポート</li></ul>
 </div>
 <div class="svc reveal">
-<span class="svc-num">03</span>
+<span class="svc-num">04</span>
 <h3 class="svc-title">Web・<wbr/>クリエイティブ制作</h3>
 <p class="svc-sub">Web &amp; Creative</p>
-<ul class="svc-list"><li>LP制作</li><li>広告・バナー制作</li><li>SNS投稿・LINEリッチメニュー</li></ul>
+<ul class="svc-list"><li>LP制作</li><li>広告・バナー制作</li><li>SNS投稿デザイン</li></ul>
 </div>
 </div>
 </div>
@@ -419,8 +434,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 <div class="sec-head reveal"><span class="sec-en">Tools</span><span class="sec-ja">使えるツール</span></div>
 <div class="tools-grid">
 <div class="tl reveal"><p class="tl-cat">Business</p><div class="tl-list"><span>Google Workspace</span><span>Microsoft Office</span><span>Notion</span></div></div>
-<div class="tl reveal"><p class="tl-cat">AI Tools</p><div class="tl-list"><span>ChatGPT</span><span>Claude</span><span>Gemini</span></div></div>
+<div class="tl reveal"><p class="tl-cat">AI Tools</p><div class="tl-list"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Claude Code</span><span>Codex</span></div></div>
 <div class="tl reveal"><p class="tl-cat">Design</p><div class="tl-list"><span>Canva</span><span>HTML / CSS</span><span>Visual Studio Code</span><span>GitHub Pages</span></div></div>
+<div class="tl reveal"><p class="tl-cat">LINE</p><div class="tl-list"><span>LINE公式アカウント</span><span>Lステップ</span><span>エルメ（L Message）</span></div></div>
 </div>
 </div>
 </section>
