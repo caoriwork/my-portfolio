@@ -310,7 +310,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 .d-toc .n{font-family:var(--serif);font-size:16px;color:var(--gold);flex:0 0 auto}
 
 /* sections */
-.dsec{padding:96px 0;scroll-margin-top:84px;border-top:1px solid var(--line)}
+.dsec{padding:76px 0;scroll-margin-top:84px;border-top:1px solid var(--line)}
 .dsec.alt{background:var(--paper-2)}
 .dsec-head{display:flex;gap:22px;align-items:flex-end;margin-bottom:22px}
 .dsec-num{font-family:var(--serif);font-size:58px;font-weight:500;color:var(--gold);line-height:.9}
@@ -474,7 +474,7 @@ body.lb-lock{overflow:hidden}
   .d-toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:768px){
-  .dsec{padding:68px 0;scroll-margin-top:72px}
+  .dsec{padding:52px 0;scroll-margin-top:72px}
   .dsec-num{font-size:44px}
   .dsec-head{gap:16px}
   .dsec-lead{font-size:14.5px;margin-bottom:32px}
@@ -552,6 +552,25 @@ body.lb-lock{overflow:hidden}
 </style>
 <style>
 /* 07 operation & improvement */
+.swipe-hint{display:none}
+@media(max-width:600px){
+  .swipe-hint{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;margin:0 0 10px}
+  .shots.msg.timeline,.c-branch{display:flex;max-width:none;margin:0 -24px;padding:0 24px 14px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;overscroll-behavior-x:contain}
+  .shots.msg.timeline>li,.c-branch>li{flex:0 0 74%;scroll-snap-align:start}
+}
+.op-fold{margin-top:0}
+.op-fold>.op-calc-body{padding:18px 20px 20px}
+.op-fold .op-routine,.op-fold .op-table{max-width:none}
+.op-fold .d-note{margin-top:14px}
+.op-calc-h{font-size:13.5px;font-weight:500;color:var(--navy);margin:24px 0 8px}
+.op-intro+.op-flow-head{margin-top:4px}
+.op-flow+.op-fold{margin-top:22px}
+details.expect>summary{cursor:pointer;list-style:none}
+details.expect>summary::-webkit-details-marker{display:none}
+details.expect>summary::after{content:"＋";margin-left:auto;font-size:14px;color:var(--gold)}
+details.expect[open]>summary::after{content:"－"}
+details.expect:not([open])>summary{border-bottom:none}
+details.expect>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .d-scope{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:14px;max-width:820px;padding-left:12px;border-left:2px solid var(--sage-line)}
 .d-related strong{word-break:auto-phrase}
 .d-related-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
@@ -612,7 +631,7 @@ body.lb-lock{overflow:hidden}
 .op-work-label{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--gold)}
 .op-work h4{font-family:var(--mincho);font-size:17px;font-weight:500;color:var(--navy);line-height:1.6;margin:2px 0 14px}
 .op-work .shot{margin:0}
-.op-work .zoom{aspect-ratio:5/6;background:#fff}
+.op-work .zoom{aspect-ratio:4/3;background:#fff}
 .op-work .zoom img{height:100%;object-fit:cover;object-position:top}
 .op-work .op-text{font-size:13.5px;color:#4d4d48;line-height:1.95;margin-top:16px}
 .op-work .op-data{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px;padding:9px 12px;background:var(--paper);border-left:2px solid var(--sage-line)}
@@ -694,6 +713,75 @@ body.lb-lock{overflow:hidden}
   .op-calc-body{padding:12px 16px 14px}
 }
 </style>
+<style>
+/* compact case layout */
+.d-can{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.d-can li{font-size:12.5px;color:var(--sage);background:var(--sage-soft);border:1px solid var(--sage-line);padding:3px 12px;letter-spacing:.04em;line-height:1.7}
+.feat{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:44px;align-items:start;padding:40px 0;border-top:1px solid var(--line)}
+.feat:first-child{border-top:none;padding-top:4px}
+.feat-num{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--sage);line-height:1.4}
+.feat h3{font-family:var(--mincho);font-size:20px;font-weight:500;color:var(--navy);line-height:1.6;margin:2px 0 10px;word-break:auto-phrase}
+.feat-desc{font-size:14px;color:#4d4d48;line-height:2}
+.feat-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.feat-list li{display:flex;gap:14px;font-size:13px;color:#4d4d48;line-height:1.7;padding:7px 0;border-bottom:1px solid var(--line)}
+.feat-list b{flex:none;width:4.5em;color:var(--sage);font-weight:500}
+.feat-note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}
+.feat-link{margin-top:14px}
+.feat-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:560px;align-items:start}
+.feat-shots.one{grid-template-columns:minmax(0,1fr);max-width:290px}
+.feat-shots .shot{margin:0}
+.feat-shots .zoom{aspect-ratio:3/4;background:#F7F5F0}
+.feat-shots .zoom img{height:100%;object-fit:cover;object-position:top}
+.feat-shots .zoom.fit img{object-fit:contain}
+.feat-shots .zoom.msgbg{background:#D6DBD5}
+.feat-shots .zoom.pinkbg{background:#F1E4E1}
+.feat-shots.free .zoom{aspect-ratio:auto}
+.feat-shots.free .zoom img{height:auto}
+.feat-shots figcaption{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}
+.feat-admin{margin-top:16px;border:1px solid var(--line);background:#fff}
+.feat-admin summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:10px 14px;font-size:13px;font-weight:500;color:var(--navy)}
+.feat-admin summary::-webkit-details-marker{display:none}
+.feat-admin summary::after{content:"＋";flex:none;color:var(--sage)}
+.feat-admin[open] summary::after{content:"－"}
+.feat-admin summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.feat-admin .shot{margin:0;padding:0 14px 14px}
+.feat-admin figcaption{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.feat-verified{display:flex;gap:10px;align-items:baseline;margin-top:12px;padding:14px 18px;background:var(--sage-soft);border:1px solid var(--sage-line);font-size:13.5px;color:var(--navy);line-height:1.8}
+.feat-verified::before{content:"✓";flex:none;color:var(--sage);font-weight:700}
+.ops-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.ops-card{background:#fff;border:1px solid var(--line);padding:18px 18px 16px}
+.ops-label{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--gold);line-height:1.4}
+.ops-card h3{font-family:var(--mincho);font-size:16px;font-weight:500;color:var(--navy);line-height:1.6;margin:2px 0 12px}
+.ops-card .op-cal{border:none;padding:0}
+.ops-card .op-cal td{height:30px;font-size:14px}
+.ops-card .op-cal td.on span{width:26px;height:26px}
+.ops-card .shot{margin:0}
+.ops-card .zoom{aspect-ratio:4/3;background:#fff}
+.ops-card .zoom img{height:100%;object-fit:cover;object-position:top}
+.ops-card .op-zoom-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+.ops-note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}
+.ops-mini{list-style:none;margin:10px 0 0;padding:0;border-top:1px dotted var(--line)}
+.ops-mini li{display:flex;gap:10px;font-size:12.5px;color:#4d4d48;line-height:1.7;padding:5px 0;border-bottom:1px dotted var(--line)}
+.ops-mini b{flex:none;width:3.4em;font-family:var(--serif);font-size:14px;font-weight:500;color:var(--sage)}
+.ops-card .op-find{margin-top:0;padding-top:0;border-top:none}
+.ops-cycle{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:24px;font-size:13px;color:#4d4d48}
+.ops-cycle b{font-weight:500;color:var(--navy);margin-right:4px}
+.ops-cycle span{background:#fff;border:1px solid var(--sage-line);padding:3px 12px}
+.ops-cycle i{font-style:normal;color:var(--sage)}
+@media(max-width:900px){
+  .ops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px){
+  .feat{grid-template-columns:minmax(0,1fr);gap:18px;padding:30px 0}
+  .feat-shots{max-width:none}
+  .feat-shots.one{max-width:300px}
+  .ops-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  .feat-shots{gap:12px}
+  .feat h3{font-size:18px}
+}
+</style>
 </head>
 <body>
 <header class="subpage-header"><div class="wrap nav"><a href="index.html#works" class="logo">Caori<span class="sm"> | Portfolio</span></a><nav class="nav-links"><a href="index.html#works">Works一覧</a><a href="index.html#contact">Contact</a></nav></div></header>
@@ -705,83 +793,22 @@ body.lb-lock{overflow:hidden}
 <h1>予約・来店促進型のLINE構築</h1>
 <p class="d-tool">LINE公式アカウント × エルメ（L Message）</p>
 <div class="d-lead">
-<p>架空の美容サロンを想定し、予約受付から来店前のリマインド、予約終了後のフォロー、再来店のご案内までを自動化する仕組みを構築しました。アンケートとタグで髪のお悩みを把握し、お悩みに合わせた情報配信にも対応しています。</p>
+<p>架空の美容サロンを想定し、LINEの中で予約が完結し、来店前のリマインドから来店後のフォロー、再来店のご案内までが自動で届く仕組みを構築しました。</p>
 </div>
+<ul class="d-can" aria-label="この事例で構築したもの"><li>カレンダー予約</li><li>リマインド・ステップ配信</li><li>アンケート×タグ配信</li><li>運用計画・分析</li></ul>
 <p class="d-scope">※本事例は架空店舗を想定した自主制作です。LINE公式アカウントおよびエルメを使用し、導線設計・構築・動作検証を行いました。実店舗での導入・運用実績ではありません。</p>
 <div class="d-actions">
 <a class="d-demo-link" href="#live-demo">実際に体験する <span aria-hidden="true">↓</span></a>
 <a class="subpage-back" href="works-line.html">← LINE構築・運用の一覧に戻る</a>
 </div>
-
-<nav class="d-toc" aria-label="ページ内の目次">
-<p class="d-toc-label">Contents</p>
-<ol>
-<li><a href="#overview"><span class="n">01</span>制作概要・想定課題・構築目的</a></li>
-<li><a href="#system-flow"><span class="n">02</span>LINE全体の導線設計・フロー図</a></li>
-<li><a href="#rich-menu"><span class="n">03</span>リッチメニューデザイン</a></li>
-<li><a href="#reservation"><span class="n">04</span>カレンダー予約・スタッフ管理</a></li>
-<li><a href="#automation"><span class="n">05</span>リマインド・ステップ配信</a></li>
-<li><a href="#customer"><span class="n">06</span>アンケート・タグ管理・セグメント配信</a></li>
-<li><a href="#operation"><span class="n">07</span>月間運用計画・分析・改善提案</a></li>
-<li><a href="#verification"><span class="n">08</span>動作検証・想定効果</a></li>
-<li><a href="#live-demo"><span class="n">09</span>実際に体験できるLINEアカウント</a></li>
-</ol>
-</nav>
 </div>
 </section>
 
 <!-- 01 -->
-<section class="dsec" id="overview">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">01</span><div><p class="dsec-en">Project Overview</p><h2 class="dsec-ja">制作概要・想定課題・構築目的</h2></div></div>
-<p class="dsec-lead">自然体の美しさを大切にする架空のヘアサロン「Natural Beauty Salon」を想定した自主制作です。小規模なサロンで起こりやすい予約対応やフォローの課題を想定し、LINE公式アカウントとエルメで解決する仕組みを設計・構築しました。</p>
-
-<dl class="ov-spec">
-<dt>店舗設定</dt><dd>架空のヘアサロン（営業時間 10:00〜19:00／毎週火曜定休）</dd>
-<dt>使用ツール</dt><dd>LINE公式アカウント、エルメ（L Message／無料プラン）、Canva</dd>
-<dt>担当範囲</dt><dd>導線設計、リッチメニューデザイン、カレンダー予約の設定、自動配信の設定、アンケート・タグ設計、動作検証</dd>
-<dt>関連制作物</dt><dd>同じ世界観で制作したヘアサロンのLP</dd>
-</dl>
-
-<div class="ov-grid">
-<div class="ov-card">
-<span class="tag-note">想定</span>
-<h3>想定した課題</h3>
-<ul>
-<li>電話やメッセージでの予約受付に、施術中も対応しなければならない</li>
-<li>予約前日の確認連絡を、手作業で送る手間がかかる</li>
-<li>来店後のフォローや再来店のご案内が、担当者まかせになりやすい</li>
-<li>お客様一人ひとりの髪のお悩みに合わせた情報発信ができていない</li>
-</ul>
-</div>
-<div class="ov-card">
-<span class="tag-note">構築目的</span>
-<h3>仕組みで解決したいこと</h3>
-<ul>
-<li>LINE上で予約を完結できる導線をつくり、予約受付の手間を減らす</li>
-<li>予約完了・前日リマインド・お礼メッセージを自動で届ける</li>
-<li>予約終了日を基準に、再来店のご案内を段階的に自動配信する</li>
-<li>アンケートとタグでお悩みを把握し、内容に合わせて配信を出し分ける</li>
-</ul>
-</div>
-</div>
-
-<div class="points">
-<p class="points-label">Point</p>
-<ul>
-<li>「予約の手間を減らす」「来店後もつながり続ける」の2つを軸に、全体の導線を設計しました。</li>
-<li>課題は実店舗のヒアリングではなく、小規模サロンを想定して設定したものです。</li>
-</ul>
-</div>
-</div>
-</section>
-
-<!-- 02 -->
 <section class="dsec alt" id="system-flow">
 <div class="wrap">
-<div class="dsec-head"><span class="dsec-num">02</span><div><p class="dsec-en">System Flow</p><h2 class="dsec-ja">LINE全体の導線設計・フロー図</h2></div></div>
-<p class="dsec-lead">友だち追加から予約、来店前後のフォロー、再来店のご案内までの流れと、アンケートを起点にした配信の出し分けを1枚にまとめました。各配信は予約日時を基準にした自動処理です。</p>
-
+<div class="dsec-head"><span class="dsec-num">01</span><div><p class="dsec-en">System Flow</p><h2 class="dsec-ja">導線の全体像</h2></div></div>
+<p class="dsec-lead">友だち追加から予約、来店前後のフォロー、再来店のご案内までの流れと、アンケートを起点にした配信の出し分けを1枚にまとめました。</p>
 <div class="flow" role="figure" aria-label="予約から再来店のご案内までの自動化フロー図">
 <div class="flow-title"><span>RESERVATION &amp; FOLLOW-UP</span><strong>予約から再来店のご案内までの自動化</strong></div>
 
@@ -831,285 +858,56 @@ body.lb-lock{overflow:hidden}
 <div class="fstep key"><b>セグメント配信</b><small>お悩みに合わせたヘアケア情報を配信</small></div>
 </div>
 
-<p class="flow-foot">※各配信日は予約日時を基準に自動で設定されます。実際の来店確認とは連動していません。<br>※ステップ配信は予約終了の翌日に開始し、開始から6日後・29日後・44日後（予約終了日から7日後・30日後・45日後）の10:00に配信する設定です。</p>
+<p class="flow-foot">※各配信日は予約日時を基準に自動で設定されます。実際の来店確認とは連動していません。</p>
 </div>
+</div>
+</section>
 
-<div class="points">
-<p class="points-label">Point</p>
-<ul>
-<li>予約完了から再来店のご案内までを、手作業なしでつながる流れにしました。</li>
-<li>再来店のご案内は、一度で終わらせず3段階で届くように設計しています。</li>
-<li>予約の流れとは別に、アンケートを起点とした配信の出し分けを並行して行います。</li>
-</ul>
+<!-- 02 -->
+<section class="dsec" id="features">
+<div class="wrap">
+<div class="dsec-head"><span class="dsec-num">02</span><div><p class="dsec-en">Features</p><h2 class="dsec-ja">主な機能</h2></div></div>
+<div class="feat-list-wrap">
+<div class="feat">
+<div class="feat-text"><p class="feat-num">01</p><h3>リッチメニュー</h3><p class="feat-desc">予約・メニュー・初回特典など6つの入口をまとめたデザインです。ヘアサロンのLPと配色・書体をそろえ、LPから予約までの印象を統一しました。</p></div>
+<div class="feat-shots free"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/mockup.webp" alt="Natural Beauty SalonのLINEトーク画面とリッチメニューの表示イメージ" loading="lazy"></button><figcaption>使用イメージ</figcaption></figure><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/richmenu.webp" alt="リッチメニュー。ご予約、メニュー・料金、初回特典、施術事例、アクセス、お問い合わせの6分割" loading="lazy"></button><figcaption>リッチメニュー（6分割）</figcaption></figure></div>
 </div>
+<div class="feat">
+<div class="feat-text"><p class="feat-num">02</p><h3>カレンダー予約</h3><p class="feat-desc">コース → スタッフ → 日時の3ステップで、LINEの中で予約が完結します。指名料や空き枠も、その場で確認できます。</p><details class="feat-admin"><summary>管理画面を見る</summary><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/admin-calendar.webp" alt="エルメの予約カレンダー。スタッフごとの予約可能枠を30分単位で表示" loading="lazy"></button><figcaption>予約カレンダー（スタッフ別の予約枠・30分単位）</figcaption></figure></details></div>
+<div class="feat-shots"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/booking-staff.webp" alt="スタッフ選択画面。佐藤 美咲 指名料550円、田中 彩花 指名料0円" loading="lazy"></button><figcaption>スタッフを選ぶ</figcaption></figure><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/booking-datetime.webp" alt="希望日時の選択画面。週表示のカレンダーで空き枠を選択" loading="lazy"></button><figcaption>日時を選ぶ</figcaption></figure></div>
+</div>
+<div class="feat">
+<div class="feat-text"><p class="feat-num">03</p><h3>リマインド・ステップ配信</h3><p class="feat-desc">予約完了・前日のリマインド・来店後のお礼を自動で送信。予約終了日から7日後・30日後・45日後には、再来店のご案内が届きます。</p><p class="feat-note">※お客様名と確認／キャンセル用URLはマスキングしています。料金4,950円は、カットと指名料の合計です。</p><details class="feat-admin"><summary>管理画面を見る</summary><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/admin-step-settings.webp" alt="ステップ配信の設定画面。来店後フォロー・再来店促進。6日後、29日後、44日後の10時に配信" loading="lazy"></button><figcaption>ステップ配信「来店後フォロー・再来店促進」の設定</figcaption></figure></details></div>
+<div class="feat-shots"><figure class="shot"><button class="zoom fit msgbg" type="button"><img src="work/images/line/salon/msg-booking-complete.webp" alt="予約完了メッセージ。予約日時、コース名、料金。キャンセル用URLはマスキング済み" loading="lazy"></button><figcaption>予約完了メッセージ</figcaption></figure><figure class="shot"><button class="zoom fit msgbg" type="button"><img src="work/images/line/salon/msg-reminder.webp" alt="来店前リマインドメッセージ。予約日時、メニュー、料金。確認・キャンセル用URLはマスキング済み" loading="lazy"></button><figcaption>前日のリマインド</figcaption></figure></div>
+</div>
+<div class="feat">
+<div class="feat-text"><p class="feat-num">04</p><h3>アンケート×タグ配信</h3><p class="feat-desc">髪のお悩みアンケートの回答をタグで記録し、お悩みに合わせた情報だけを届けます。</p><details class="feat-admin"><summary>管理画面を見る</summary><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/admin-tag-filter.webp" alt="友だちリストをタグ「乾燥・パサつき」で絞り込んだ結果。氏名とメールアドレスはマスキング済み" loading="lazy"></button><figcaption>タグ「乾燥・パサつき」での絞り込み（氏名・メールはマスキング）</figcaption></figure></details></div>
+<div class="feat-shots"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/survey-form.webp" alt="髪のお悩みアンケートの入力画面。乾燥・パサつき、くせ・うねり、白髪、ダメージ、特になし、自由記入欄" loading="lazy"></button><figcaption>髪のお悩みアンケート</figcaption></figure><figure class="shot"><button class="zoom fit msgbg" type="button"><img src="work/images/line/salon/msg-segment.webp" alt="乾燥・パサつきが気になる方へのセグメント配信メッセージ。乾燥を防ぐ3つのポイント" loading="lazy"></button><figcaption>お悩み別の配信</figcaption></figure></div>
+</div>
+</div>
+<p class="feat-verified">すべての機能は、テスト用のLINEアカウントで動作を確認しています。</p>
 </div>
 </section>
 
 <!-- 03 -->
-<section class="dsec" id="rich-menu">
+<section class="dsec alt" id="operation">
 <div class="wrap">
-<div class="dsec-head"><span class="dsec-num">03</span><div><p class="dsec-en">Rich Menu Design</p><h2 class="dsec-ja">リッチメニューデザイン</h2></div></div>
-<p class="dsec-lead">予約や問い合わせへのアクセスのしやすさを重視した6分割のデザインです。アイボリーと深緑を基調に、統一感のある線画アイコンと余白を活かして、落ち着いたサロンの世界観に仕上げました。</p>
-
-<div class="d-visual">
-<figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/mockup.webp" alt="Natural Beauty SalonのLINEトーク画面とリッチメニューの表示イメージ" loading="lazy"></button><figcaption>使用イメージ（モックアップ）</figcaption></figure>
-<figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/richmenu.webp" alt="リッチメニュー。ご予約、メニュー・料金、初回特典、施術事例、アクセス、お問い合わせの6分割" loading="lazy"></button><figcaption>リッチメニューデザイン（6分割）</figcaption></figure>
+<div class="dsec-head"><span class="dsec-num">03</span><div><p class="dsec-en">Operation Support</p><h2 class="dsec-ja">運用サポート</h2></div></div>
+<p class="dsec-lead">構築後の運用も想定し、月間配信計画・予約分析ダッシュボード・月次レポートのサンプルを作成しました。</p>
+<div class="ops-grid">
+<div class="ops-card"><p class="ops-label">Monthly Plan</p><h3>月間配信計画</h3><div class="op-cal"><div class="op-cal-head"><b>2026.12</b><span>想定ケース</span></div><table><caption class="sr-only">2026年12月の配信予定カレンダー</caption><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th class="sat" scope="col">土</th><th class="sun" scope="col">日</th></tr></thead><tbody><tr><td></td><td>1</td><td>2</td><td class="on"><span aria-label="12月3日 配信予定">3</span></td><td>4</td><td class="sat">5</td><td class="sun">6</td></tr><tr><td>7</td><td>8</td><td>9</td><td class="on"><span aria-label="12月10日 配信予定">10</span></td><td>11</td><td class="sat">12</td><td class="sun">13</td></tr><tr><td>14</td><td>15</td><td>16</td><td class="on"><span aria-label="12月17日 配信予定">17</span></td><td>18</td><td class="sat">19</td><td class="sun">20</td></tr><tr><td>21</td><td>22</td><td>23</td><td class="on"><span aria-label="12月24日 配信予定">24</span></td><td>25</td><td class="sat">26</td><td class="sun">27</td></tr><tr><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr></tbody></table></div><ul class="ops-mini"><li><b>12/3</b>冬のヘアケア情報（全体）</li><li><b>12/10</b>乾燥・パサつきのお悩み別ケア</li><li><b>12/17</b>年末の予約案内</li><li><b>12/24</b>年末のごあいさつ</li></ul></div>
+<div class="ops-card"><p class="ops-label">Dashboard</p><h3>予約分析ダッシュボード</h3><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/salon-dashboard.webp" alt="予約分析ダッシュボード。総予約件数、予約確定件数、キャンセル件数、キャンセル率、スタッフ別予約件数、予約ステータス内訳、月別推移" loading="lazy"></button><figcaption class="op-zoom-hint">クリックで全体を拡大表示</figcaption></figure><p class="ops-note">Googleスプレッドシートで予約件数やキャンセル率を可視化。※動作検証用データを集計</p></div>
+<div class="ops-card"><p class="ops-label">Monthly Report</p><h3>月次分析レポート</h3><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/salon-monthly-report.webp" alt="2026年12月の月次分析レポート。新規友だち追加数、LINE経由予約件数、新規ブロック数、キャンセル率、再予約率、アンケート回答率と前月比較" loading="lazy"></button><figcaption class="op-zoom-hint">クリックで全体を拡大表示</figcaption></figure><p class="ops-note">前月比較から課題を整理し、改善策を提案。※練習用の仮想データ</p></div>
 </div>
-
-<div class="points">
-<p class="points-label">Point</p>
-<ul>
-<li>予約への導線を最優先し、「ご予約」を左上に配置して迷わず進めるようにしました。</li>
-<li>日本語と英字を組み合わせ、上品さと分かりやすさを両立しています。</li>
-<li>ヘアサロンのLPと配色・書体をそろえ、LPから友だち追加、予約までの印象を統一しました。</li>
-</ul>
-</div>
+<p class="ops-cycle"><b>改善の進め方</b><span>課題の発見</span><i>→</i><span>原因の仮説</span><i>→</i><span>改善施策</span><i>→</i><span>翌月の効果検証</span></p>
 </div>
 </section>
 
 <!-- 04 -->
-<section class="dsec alt" id="reservation">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">04</span><div><p class="dsec-en">Reservation System</p><h2 class="dsec-ja">カレンダー予約・スタッフ管理</h2></div></div>
-<p class="dsec-lead">LINEアプリ内で予約を完結できるよう、エルメのカレンダー予約を組み込みました。コース、担当スタッフ、日時の順に3ステップで選べる流れです。</p>
-
-<ol class="shots phone steps">
-<li><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/booking-top.webp" alt="予約ページのトップ。サロンの紹介、営業時間、定休日、予約受付の案内" loading="lazy"></button><figcaption><span class="step-n">01</span>予約ページのトップ<small>営業時間・定休日・受付期限を最初に案内</small></figcaption></figure></li>
-<li><figure class="shot"><button class="zoom fit" type="button"><img src="work/images/line/salon/booking-course.webp" alt="コース選択画面。カット 1時間 4,400円" loading="lazy"></button><figcaption><span class="step-n">02</span>コースを選ぶ<small>所要時間と税込料金を表示</small></figcaption></figure></li>
-<li><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/booking-staff.webp" alt="スタッフ選択画面。佐藤 美咲 指名料550円、田中 彩花 指名料0円" loading="lazy"></button><figcaption><span class="step-n">03</span>担当スタッフを選ぶ<small>スタッフごとの指名料を表示</small></figcaption></figure></li>
-<li><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/booking-datetime.webp" alt="希望日時の選択画面。週表示のカレンダーで空き枠を選択" loading="lazy"></button><figcaption><span class="step-n">04</span>希望日時を選ぶ<small>空き枠だけを選べるカレンダー</small></figcaption></figure></li>
-</ol>
-
-<div class="support">
-<figure class="shot support-img"><button class="zoom" type="button"><img src="work/images/line/salon/admin-calendar.webp" alt="エルメの予約カレンダー。スタッフごとの予約可能枠を30分単位で表示" loading="lazy"></button></figure>
-<div class="support-body">
-<p class="support-label">補足資料｜管理画面</p>
-<h3>予約カレンダーの設定</h3>
-<dl class="support-spec">
-<dt>コース</dt><dd>カット 4,400円（税込・60分）</dd>
-<dt>スタッフ</dt><dd>佐藤 美咲（指名料550円）／田中 彩花（指名料無料）</dd>
-<dt>受付</dt><dd>30分単位・前日まで・火曜定休</dd>
-</dl>
-<p class="support-text">スタッフごとのシフトに合わせて空き枠を自動で表示し、シフト外の時間や定休日は選べないようにしています。</p>
-</div>
-</div>
-
-<div class="points">
-<p class="points-label">Design Point</p>
-<ul>
-<li>迷わず進めるよう、選ぶ順番を「コース → スタッフ → 日時」の3ステップに絞りました。</li>
-<li>料金・指名料・所要時間を予約の途中で見せ、来店前の不安や確認の手間を減らす設計にしています。</li>
-</ul>
-</div>
-<p class="d-note">※スタッフ名は架空の人物です。</p>
-</div>
-</section>
-
-<!-- 05 -->
-<section class="dsec" id="automation">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">05</span><div><p class="dsec-en">Message Automation</p><h2 class="dsec-ja">リマインド・ステップ配信</h2></div></div>
-<p class="dsec-lead">予約が確定してから来店後まで、お客様に届くメッセージを自動化しました。文面は、届くタイミングでお客様が知りたい情報から書いています。</p>
-
-<ol class="shots msg timeline">
-<li><figure class="shot"><p class="msg-when">予約確定時</p><button class="zoom" type="button"><img src="work/images/line/salon/msg-booking-complete.webp" alt="予約完了メッセージ。予約日時、コース名、料金。キャンセル用URLはマスキング済み" loading="lazy"></button><figcaption>予約完了メッセージ<small>予約内容と確認／キャンセル用URL</small></figcaption></figure></li>
-<li><figure class="shot"><p class="msg-when">予約の前日 10:00</p><button class="zoom" type="button"><img src="work/images/line/salon/msg-reminder.webp" alt="来店前リマインドメッセージ。予約日時、メニュー、料金。確認・キャンセル用URLはマスキング済み" loading="lazy"></button><figcaption>リマインド<small>予約内容の再確認と確認／キャンセルの導線</small></figcaption></figure></li>
-<li><figure class="shot"><p class="msg-when">予約終了の翌日 10:00</p><button class="zoom" type="button"><img src="work/images/line/salon/msg-thanks.webp" alt="来店後のお礼メッセージ" loading="lazy"></button><figcaption>お礼メッセージ<small>施術後の髪の調子を気づかう一言</small></figcaption></figure></li>
-</ol>
-<p class="d-note">※メッセージ内の料金4,950円は、カット4,400円と指名料550円の合計です。お客様名と確認／キャンセル用URLはマスキングしています。</p>
-
-<div class="support tall">
-<figure class="shot support-img"><button class="zoom" type="button"><img src="work/images/line/salon/admin-step-settings.webp" alt="ステップ配信の設定画面。来店後フォロー・再来店促進。6日後、29日後、44日後の10時に配信" loading="lazy"></button></figure>
-<div class="support-body">
-<p class="support-label">補足資料｜管理画面</p>
-<h3>ステップ配信「来店後フォロー・再来店促進」</h3>
-<ol class="step-list">
-<li><span>7日後</span>アフターフォロー<small>来店へのお礼から始まるフォロー</small></li>
-<li><span>30日後</span>再来店のご案内<small>前回の来店から1か月のタイミング</small></li>
-<li><span>45日後</span>予約のご案内<small>1か月半が経ったタイミングでもう一度</small></li>
-</ol>
-<p class="support-text">お礼メッセージと同時に開始し、予約終了日から数えた日数で届きます（設定上は開始から6日後・29日後・44日後）。</p>
-</div>
-</div>
-
-<div class="points">
-<p class="points-label">Design Point</p>
-<ul>
-<li>予約完了とリマインドに確認／キャンセル用URLを入れ、予約の確認やキャンセルをお客様自身で行えるようにしました。</li>
-<li>再来店のご案内は一度で終わらせず、髪の伸び具合を想定した3段階のタイミングで届けます。</li>
-</ul>
-</div>
-</div>
-</section>
-
-<!-- 06 -->
-<section class="dsec alt" id="customer">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">06</span><div><p class="dsec-en">Customer Management</p><h2 class="dsec-ja">アンケート・タグ管理・セグメント配信</h2></div></div>
-<p class="dsec-lead">髪のお悩みアンケートの回答をタグとして記録し、お悩みごとに配信を出し分けられるようにしました。全員に同じ内容を送るのではなく、一人ひとりに合った情報を届けるための仕組みです。</p>
-
-<ol class="shots phone three steps">
-<li><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/survey-form.webp" alt="髪のお悩みアンケートの入力画面。乾燥・パサつき、くせ・うねり、白髪、ダメージ、特になし、自由記入欄" loading="lazy"></button><figcaption><span class="step-n">01</span>髪のお悩みアンケート<small>複数選択と自由記入に対応</small></figcaption></figure></li>
-<li><figure class="shot"><button class="zoom fit msgbg" type="button"><img src="work/images/line/salon/msg-survey-thanks.webp" alt="アンケート回答後のお礼メッセージ" loading="lazy"></button><figcaption><span class="step-n">02</span>回答後のお礼メッセージ<small>回答直後に自動で送信</small></figcaption></figure></li>
-<li><figure class="shot"><button class="zoom fit msgbg" type="button"><img src="work/images/line/salon/msg-segment.webp" alt="乾燥・パサつきが気になる方へのセグメント配信メッセージ。乾燥を防ぐ3つのポイント" loading="lazy"></button><figcaption><span class="step-n">03</span>お悩み別のセグメント配信<small>「乾燥・パサつき」の方へのヘアケア情報</small></figcaption></figure></li>
-</ol>
-
-<div class="support">
-<figure class="shot support-img"><button class="zoom" type="button"><img src="work/images/line/salon/admin-tag-filter.webp" alt="友だちリストをタグ「乾燥・パサつき」で絞り込んだ結果。氏名とメールアドレスはマスキング済み" loading="lazy"></button></figure>
-<div class="support-body">
-<p class="support-label">補足資料｜管理画面</p>
-<h3>タグによる絞り込み</h3>
-<p class="support-text">「乾燥・パサつき」タグを持つ友だちだけを抽出し、③のメッセージを配信しました。タグは「アンケート回答状況」「髪のお悩み」「予約状況」「来店状況」のフォルダに分けて整理しています。</p>
-<p class="support-text small">※氏名・メールアドレスはマスキングしています。</p>
-</div>
-</div>
-
-<div class="points">
-<p class="points-label">Design Point</p>
-<ul>
-<li>お悩みの数だけタグが付くよう複数選択に対応し、「特になし」も選べるようにして回答しやすくしました。</li>
-<li>お悩みをタグで記録しておくことで、来店前の準備や今後の配信企画にも使える顧客情報になります。</li>
-</ul>
-</div>
-</div>
-</section>
-
-<!-- 07 -->
-<section class="dsec" id="operation">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">07</span><div><p class="dsec-en">Operation &amp; Improvement</p><h2 class="dsec-ja">月間運用計画・分析・改善提案</h2></div></div>
-<p class="dsec-lead">構築したLINEアカウントの継続的な活用を想定し、月間配信計画、日常の運用管理、データ集計、分析・改善提案のサンプルを作成しました。<br><span class="op-lead-note">運用を想定した自主制作サンプルです</span></p>
-
-<h3 class="d-sub">月間配信計画<small>Monthly Plan</small></h3>
-<div class="op-plan">
-<div class="op-cal">
-<div class="op-cal-head"><b>2026.12</b><span>月間配信計画（想定）</span></div>
-<table><caption class="sr-only">2026年12月の配信予定カレンダー</caption><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th class="sat" scope="col">土</th><th class="sun" scope="col">日</th></tr></thead>
-<tbody>
-<tr><td></td><td>1</td><td>2</td><td class="on"><span aria-label="12月3日 配信予定">3</span></td><td>4</td><td class="sat">5</td><td class="sun">6</td></tr>
-<tr><td>7</td><td>8</td><td>9</td><td class="on"><span aria-label="12月10日 配信予定">10</span></td><td>11</td><td class="sat">12</td><td class="sun">13</td></tr>
-<tr><td>14</td><td>15</td><td>16</td><td class="on"><span aria-label="12月17日 配信予定">17</span></td><td>18</td><td class="sat">19</td><td class="sun">20</td></tr>
-<tr><td>21</td><td>22</td><td>23</td><td class="on"><span aria-label="12月24日 配信予定">24</span></td><td>25</td><td class="sat">26</td><td class="sun">27</td></tr>
-<tr><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr>
-</tbody></table>
-<p class="op-cal-legend"><i></i>通常配信の予定日（自動配信は別途稼働する想定）</p>
-</div>
-<ol class="op-sched">
-<li><p class="op-date">12/3<small>木曜日</small></p><div><b>冬の乾燥対策・ヘアケア情報</b><dl><dt>対象</dt><dd>全体</dd><dt>目的</dt><dd>お客様との接点づくり</dd></dl></div></li>
-<li><p class="op-date">12/10<small>木曜日</small></p><div><b>乾燥・パサつきのお悩み別ケア</b><dl><dt>対象</dt><dd>該当するタグの顧客</dd><dt>目的</dt><dd>関心に合った情報提供</dd></dl></div></li>
-<li><p class="op-date">12/17<small>木曜日</small></p><div><b>年末の予約案内</b><dl><dt>対象</dt><dd>予約していない顧客を中心に</dd><dt>目的</dt><dd>予約促進</dd></dl></div></li>
-<li><p class="op-date">12/24<small>木曜日</small></p><div><b>年末のごあいさつ・営業案内</b><dl><dt>対象</dt><dd>全体</dd><dt>目的</dt><dd>関係維持・営業情報の周知</dd></dl></div></li>
-</ol>
-</div>
-<ul class="op-notes"><li>予約完了、来店前リマインド、予約終了後のお礼、再来店促進などの既存の自動配信は、別途稼働する想定です。</li><li>通常配信は週1回程度を基本とし、配信対象を絞ることで過度な配信を避ける方針です。</li><li>自動配信との重複や配信通数、利用プランの上限を確認しながら調整します。</li></ul>
-
-<h3 class="d-sub">配信メッセージ例<small>Message Sample</small></h3>
-<div class="op-msg">
-<div>
-<div class="op-chat" role="img" aria-label="配信メッセージの文面見本（LINEのトーク画面風）">
-<div class="op-chat-top"><b>Natural Beauty Salon</b><span>SAMPLE</span></div>
-<div class="op-chat-body"><span class="op-ava" aria-hidden="true">NB</span><div class="op-bubble"><div class="op-bubble-text"><p>冬の髪、乾燥が気になっていませんか？🌿</p><p>以前のアンケートで、乾燥やパサつきが気になると回答された方へ、冬のヘアケアのポイントをお届けします。</p><p>・ドライヤーの前にヘアオイルをなじませる<br>・髪を濡れたままにしない<br>・洗髪時は熱すぎるお湯を避ける</p><p>毎日のちょっとしたケアで、冬も扱いやすい髪を目指しましょう。</p><p>髪のお悩みは、お気軽にご相談くださいね。</p></div></div></div>
-</div>
-<p class="op-chat-note">※実際の配信画面ではなく、配信文面の制作サンプルです。</p>
-</div>
-<div class="op-intent">
-<p class="support-label">Design Intent｜設計意図</p>
-<h4>12月10日のお悩み別セグメント配信（想定）</h4>
-<dl class="support-spec"><dt>配信日</dt><dd>12月10日（木）</dd><dt>配信対象</dt><dd>「乾燥・パサつき」タグの顧客</dd></dl>
-<p>予約を促すだけでなく、お客様のお悩みに合わせた役立つ情報を届けることで、継続的な関係づくりを目指します。</p>
-</div>
-</div>
-
-<h3 class="d-sub">日常の運用管理<small>Routine Management</small></h3>
-<div class="op-routine">
-<div class="op-card"><h4>日次<span>Daily</span></h4><ul><li>お問い合わせ・未返信メッセージの確認</li><li>予約・キャンセル状況の確認</li><li>自動配信の異常確認</li></ul></div>
-<div class="op-card"><h4>週次<span>Weekly</span></h4><ul><li>配信内容の作成・予約設定</li><li>予約状況・空き枠の確認</li><li>タグ付与・アンケート回答状況の確認</li><li>配信通数・プラン上限の確認</li></ul></div>
-<div class="op-card"><h4>月次<span>Monthly</span></h4><ul><li>友だち数・予約数・配信結果の集計</li><li>月次分析レポートの作成</li><li>課題の整理・改善施策の提案</li><li>翌月の配信計画の作成</li></ul></div>
-</div>
-<p class="d-note">※実際の対応範囲や確認頻度は、店舗との契約内容に応じて調整する想定です。</p>
-
-<h3 class="d-sub">予約分析ダッシュボード・月次分析レポート<small>Dashboard &amp; Monthly Report</small></h3>
-<div class="op-works">
-<article class="op-work">
-<div class="op-work-head"><p class="op-work-label">Dashboard</p><h4>予約分析ダッシュボード</h4></div>
-<figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/salon-dashboard.webp" alt="予約分析ダッシュボード。総予約件数、予約確定件数、キャンセル件数、キャンセル率、スタッフ別予約件数、予約ステータス内訳、月別予約・キャンセル推移" loading="lazy"></button><figcaption class="op-zoom-hint">クリックで全体を拡大表示</figcaption></figure>
-<div class="op-work-body"><p class="op-text">Googleスプレッドシートを使用し、予約件数、キャンセル率、スタッフ別予約件数、予約ステータス、月別推移を可視化するダッシュボードを作成しました。日常的な予約状況の把握や、課題の早期発見への活用を想定しています。</p><p class="op-data">※掲載数値は予約・キャンセル機能の動作検証用データを集計したものであり、実店舗での運用実績ではありません。</p></div>
-</article>
-<article class="op-work">
-<div class="op-work-head"><p class="op-work-label">Monthly Report</p><h4>月次分析レポート</h4></div>
-<figure class="shot"><button class="zoom" type="button"><img src="work/images/line/salon/salon-monthly-report.webp" alt="2026年12月の月次分析レポート。新規友だち追加数、LINE経由予約件数、新規ブロック数、キャンセル率、再予約率、アンケート回答率と前月比較、LINE経由予約件数の推移、今月の分析、翌月の重点施策" loading="lazy"></button><figcaption class="op-zoom-hint">クリックで全体を拡大表示</figcaption></figure>
-<div class="op-work-body"><p class="op-text">友だち追加数、LINE経由の予約件数、キャンセル率、再予約率、アンケート回答率などを整理し、前月との比較から課題を把握する月次分析レポートを作成しました。</p><p class="op-data">※掲載数値は分析・改善提案の練習用に設定した仮想データです。予約分析ダッシュボードとは異なるデータを使用しており、実際の運用成果ではありません。</p></div>
-</article>
-</div>
-
-<h3 class="d-sub">分析・改善提案<small>Improvement Plan</small></h3>
-<p class="op-intro d-note" style="margin:0 0 16px">月次分析レポートの仮想データをもとに、課題・原因の仮説・確認と改善の施策を整理しました。</p>
-<table class="op-table">
-<thead><tr><th scope="col">発見した課題</th><th scope="col">原因の仮説</th><th scope="col">確認・改善施策</th></tr></thead>
-<tbody>
-<tr><td data-label="発見した課題">キャンセル率の上昇</td><td data-label="原因の仮説">予約内容や変更方法が分かりにくい可能性</td><td data-label="確認・改善施策">キャンセル理由を確認し、リマインド文面を見直す</td></tr>
-<tr><td data-label="発見した課題">再予約率の低下</td><td data-label="原因の仮説">配信時期や内容が顧客のニーズと合っていない可能性</td><td data-label="確認・改善施策">30日後・45日後の配信内容やタイミングを見直す</td></tr>
-<tr><td data-label="発見した課題">ブロック数の増加</td><td data-label="原因の仮説">自動配信と通常配信が重なっている可能性</td><td data-label="確認・改善施策">配信履歴を確認し、対象者や頻度を調整する</td></tr>
-<tr><td data-label="発見した課題">アンケート未回答者がいる</td><td data-label="原因の仮説">回答するメリットが伝わっていない可能性</td><td data-label="確認・改善施策">案内文や回答項目を見直す</td></tr>
-</tbody>
-</table>
-<div class="op-flow-head"><b>改善の進め方（例）</b><span>原因を断定せず、仮説を立てて確認し、改善後の結果を翌月に検証します。</span></div>
-<ol class="op-flow">
-<li><span class="k"><i>01</i>課題の発見</span><p>再予約率が30％から25％に低下</p></li>
-<li><span class="k"><i>02</i>原因の仮説</span><p>配信内容が顧客のニーズと合っていない可能性</p></li>
-<li><span class="k"><i>03</i>改善施策</span><p>お悩み別のケア情報と予約案内を組み合わせる</p></li>
-<li class="check"><span class="k"><i>04</i>翌月の効果検証</span><p>再予約率・リンククリック状況を比較する</p></li>
-</ol>
-<details class="op-calc">
-<summary>指標の算出方法</summary>
-<div class="op-calc-body">
-<dl><dt>キャンセル率</dt><dd>キャンセル件数 ÷ 予約件数<small>（3件 ÷ 28件）</small></dd><dt>再予約率</dt><dd>対象顧客のうち再予約した人数 ÷ 対象顧客数<small>（5人 ÷ 20人）</small></dd><dt>アンケート回答率</dt><dd>回答者数 ÷ 配信対象者数<small>（18人 ÷ 40人）</small></dd></dl>
-<p>※再予約率の対象顧客は、過去に来店経験があり、当月の再予約促進配信の対象となった顧客とする想定です。</p>
-</div>
-</details>
-
-<p class="op-caveat">※月間配信計画は想定ケースです。改善提案は仮想データに基づく仮説であり、改善効果は検証していません。実際の運用では、利用プランで取得できるデータや店舗側の記録をもとに集計します。</p>
-</div>
-</section>
-
-<!-- 08 -->
-<section class="dsec alt" id="verification">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">08</span><div><p class="dsec-en">Verification</p><h2 class="dsec-ja">動作検証・想定効果</h2></div></div>
-<p class="dsec-lead">構築した仕組みは、テスト用のLINEアカウントで実際に予約やアンケート回答を行い、管理画面とスマートフォンの両方で動作を確認しました。</p>
-
-<h3 class="d-sub">実施した動作検証<small>Tested</small></h3>
-<table class="verify">
-<thead><tr><th>検証項目</th><th>確認した内容</th></tr></thead>
-<tbody>
-<tr><td>カレンダー予約</td><td><span class="ok">確認済</span>コース・スタッフ・日時を選んで、LINEから予約が完了すること</td></tr>
-<tr><td>予約完了メッセージ</td><td><span class="ok">確認済</span>予約確定時に、予約日時・コース・料金（指名料込み）が記載されたメッセージが届くこと</td></tr>
-<tr><td>前日リマインド</td><td><span class="ok">確認済</span>予約の前日に、予約内容を記載したリマインドメッセージが届くこと</td></tr>
-<tr><td>お礼メッセージ・ステップ配信</td><td><span class="ok">確認済</span>予約終了の翌日にお礼メッセージが届き、ステップ配信が「配信中」になること。次回配信予定日時が設定どおりに表示されること</td></tr>
-<tr><td>ステップ配信の停止</td><td><span class="ok">確認済</span>配信履歴で、ステップ配信が「アクションによる停止」となり停止中に切り替わること</td></tr>
-<tr><td>アンケートとタグ</td><td><span class="ok">確認済</span>アンケート回答後にお礼メッセージが届き、選んだお悩みのタグが付くこと（複数回答を含む）</td></tr>
-<tr><td>セグメント配信</td><td><span class="ok">確認済</span>「乾燥・パサつき」タグで絞り込んだ友だちに、お悩み別のメッセージが届くこと</td></tr>
-</tbody>
-</table>
-
-<div class="expect">
-<div class="expect-head"><h3>実店舗で運用した場合の想定効果</h3><span>想定・未検証</span></div>
-<ul>
-<li>予約をLINE上で受け付けることで、電話での予約対応にかかる手間の軽減が期待できます。</li>
-<li>前日のリマインドを自動で届けることで、予約日時の勘違いや連絡なしのキャンセルを防ぐきっかけになります。</li>
-<li>来店後のフォローと段階的なご案内により、再来店を思い出してもらう機会をつくれます。</li>
-<li>お悩みに合わせた情報を届けることで、一斉配信よりも読んでもらいやすい配信が期待できます。</li>
-</ul>
-<p>※上記は仕組みから想定される効果であり、実際の効果は検証していません。</p>
-</div>
-</div>
-</section>
-
-<!-- 09 -->
 <section class="dsec" id="live-demo">
 <div class="wrap">
-<div class="dsec-head"><span class="dsec-num">09</span><div><p class="dsec-en">Live Demo</p><h2 class="dsec-ja">実際に体験できるLINEアカウント</h2></div></div>
-<p class="dsec-lead">デモアカウントを友だち追加すると、リッチメニューや予約、アンケートを実際に操作できます。操作に応じて自動メッセージが届きます。</p>
+<div class="dsec-head"><span class="dsec-num">04</span><div><p class="dsec-en">Live Demo</p><h2 class="dsec-ja">実際に体験できるLINEアカウント</h2></div></div>
+<p class="dsec-lead">デモアカウントを友だち追加すると、リッチメニューや予約、アンケートを実際に操作できます。</p>
 
 <div class="demo">
 <div class="demo-qr">
