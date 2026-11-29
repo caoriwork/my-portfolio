@@ -100,7 +100,7 @@ header.on-navy .nav-links a.active::after{background:var(--gold)}
 .hero-eyebrow{font-family:var(--serif);font-size:17px;letter-spacing:.3em;color:#8E7243;margin-bottom:30px;text-transform:uppercase}
 .hero-title{font-family:var(--mincho);font-size:clamp(34px,4.8vw,56px);font-weight:500;line-height:1.5;letter-spacing:.06em;margin-bottom:36px;color:#26384D}
 .hero-title .accent{color:#26384D}
-.hero-body{font-size:15.5px;color:#26384D;max-width:460px;letter-spacing:.05em;margin-bottom:52px}
+.hero-body .nb{display:inline-block}.hero-body{word-break:auto-phrase;font-size:15.5px;color:#26384D;max-width:460px;letter-spacing:.05em;margin-bottom:52px}
 .hero-body strong{color:#26384D;font-weight:500}
 .hero-cta{display:flex;gap:18px;flex-wrap:wrap}
 .btn{font-family:var(--serif);font-size:16px;letter-spacing:.1em;padding:15px 40px;border-radius:1px;transition:.35s ease;display:inline-flex;align-items:center;gap:10px}
@@ -295,6 +295,28 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 .category-tools span{font-size:11.5px;letter-spacing:.06em;color:var(--gold);border:1px solid var(--line);padding:5px 13px;line-height:1.6}
 @media(max-width:768px){.category-tile-wide{grid-template-columns:1fr}.category-tile-wide .category-preview{height:190px;min-height:0}.category-tile-wide .category-tile-body{padding:28px 30px 32px}}
 </style>
+<style>
+/* price guide */
+.price{margin-top:72px;background:#fff;padding:44px 40px 40px;box-shadow:0 2px 24px rgba(27,42,65,.04);scroll-margin-top:90px}
+.price-head{text-align:center;margin-bottom:30px}
+.price-en{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.price-ja{font-family:var(--mincho);font-size:clamp(19px,2vw,22px);font-weight:500;letter-spacing:.06em;color:var(--navy);margin-top:4px}
+.price-ja::after{content:"";display:block;width:32px;height:1px;background:var(--gold);margin:14px auto 0}
+.price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.price-item{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);padding:22px 16px 20px;text-align:center}
+.price-name{font-size:13.5px;font-weight:500;color:var(--navy);line-height:1.6;word-break:keep-all;min-height:3.2em}
+.price-val{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold);line-height:1.2;margin-top:10px}
+.price-val span{font-family:var(--sans);font-size:13px;margin-left:2px}
+.price-unit{font-size:12.5px;color:var(--muted);margin-top:4px}
+.price-unit::before{content:"／"}
+.price-sub{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px;padding-top:8px;border-top:1px dotted var(--line)}
+.price-note{text-align:center;font-size:13.5px;color:var(--muted);line-height:1.9;margin-top:26px;word-break:auto-phrase}
+.price-note small{display:block;font-size:12px;margin-top:4px}
+.price-cta{text-align:center;margin-top:24px}
+@media(max-width:900px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.price{margin-top:48px;padding:32px 20px 28px}.price-cta .btn{padding:14px 16px;letter-spacing:.04em;font-size:15px;white-space:nowrap}}
+@media(max-width:480px){.price-grid{grid-template-columns:minmax(0,1fr)}.price-name{min-height:0}}
+</style>
 </head>
 <body>
 <header class="on-navy" id="header">
@@ -318,7 +340,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 <div class="hero-inner">
 <p class="hero-eyebrow reveal">— Document &amp; Slide Design / Back Office Partner — </p>
 <h1 class="hero-title reveal">業務がわかるから、<br/><span class="accent">伝わる資料がつくれる。</span></h1>
-<p class="hero-body reveal">事務職として27年、そのうち18年以上をバックオフィス業務に携わってきました。<br/>その実務経験を活かして、資料・スライド・図解をつくります。業務の流れや課題を理解したうえで、「何をどう見せれば伝わるか」から組み立てます。</p>
+<p class="hero-body reveal">事務職として27年、そのうち18年以上はバックオフィス業務に携わってきました。<br/>その実務経験を活かして、資料・スライド・図解をつくります。<br/>業務の流れや課題を理解したうえで、<span class="nb">「何をどう見せれば伝わるか」</span>から組み立てます。</p>
 <div class="hero-cta reveal">
 <a class="btn btn-primary" href="#works">Worksを見る <span class="arrow">→</span></a>
 <a class="btn btn-ghost" href="#contact">お問い合わせ</a>
@@ -389,6 +411,17 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 <p class="svc-sub">Web &amp; Creative</p>
 <ul class="svc-list"><li>LP制作</li><li>広告・バナー制作</li><li>SNS投稿デザイン</li></ul>
 </div>
+</div>
+<div class="price reveal" id="price">
+<div class="price-head"><p class="price-en">Price Guide</p><h3 class="price-ja">料金の目安</h3></div>
+<div class="price-grid">
+<div class="price-item"><p class="price-name">資料・スライド・<wbr>図解制作</p><p class="price-val">1,500<span>円〜</span></p><p class="price-unit">スライド1ページ</p></div>
+<div class="price-item"><p class="price-name">LINE公式アカウント<wbr>構築・運用サポート</p><p class="price-val">20,000<span>円〜</span></p><p class="price-unit">基本構築</p><p class="price-sub">運用サポート：月額10,000円〜</p></div>
+<div class="price-item"><p class="price-name">業務整理・<wbr>バックオフィス支援</p><p class="price-val">2,000<span>円〜</span></p><p class="price-unit">1時間</p></div>
+<div class="price-item"><p class="price-name">Web・<wbr>クリエイティブ制作</p><p class="price-val">2,000<span>円〜</span></p><p class="price-unit">バナー・SNS画像1点</p><p class="price-sub">LP制作は個別にお見積り</p></div>
+</div>
+<p class="price-note">ご依頼内容や業務範囲に応じてお見積りいたします。ご予算についてもお気軽にご相談ください。<small>※LINE公式アカウント・各拡張ツールの利用料金は、別途お客様のご負担となります。</small></p>
+<div class="price-cta"><a class="btn btn-ghost" href="#contact">料金・サービスについてのご相談 <span class="arrow">→</span></a></div>
 </div>
 </div>
 </section>
