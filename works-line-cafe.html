@@ -830,6 +830,54 @@ details.expect>summary:focus-visible{outline:2px solid var(--gold);outline-offse
   .feat h3{font-size:18px}
 }
 </style>
+<style>
+/* portfolio case layout v3 */
+.ov3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.ov3 .shot{margin:0}
+.ov3 .zoom{background:#fff}
+.ov3-concept{font-family:var(--mincho);font-size:clamp(19px,2vw,23px);font-weight:500;color:var(--navy);line-height:1.7;margin-bottom:16px;word-break:auto-phrase}
+.ov3-text{font-size:14.5px;color:#4d4d48;line-height:2.05}
+.ov3-spec{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin-top:24px;border-top:1px solid var(--line)}
+.ov3-spec dt,.ov3-spec dd{font-size:13.5px;line-height:1.8;padding:10px 0;border-bottom:1px solid var(--line)}
+.ov3-spec dt{color:var(--sage)}
+.ov3-spec dd{color:#4d4d48}
+.case3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.case3:first-child{border-top:none;padding-top:8px}
+.case3:last-child{padding-bottom:0}
+.case3.rev .case3-text{order:2}
+.case3-num{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--sage);line-height:1.4}
+.case3 h3{font-family:var(--mincho);font-size:clamp(19px,1.9vw,22px);font-weight:500;color:var(--navy);line-height:1.6;margin:4px 0 14px;word-break:auto-phrase}
+.case3-desc{font-size:14.5px;color:#4d4d48;line-height:2.05}
+.case3-note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+.case3-link{margin-top:16px}
+.case3-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.case3-shots.one{grid-template-columns:minmax(0,1fr)}
+.case3-shots .shot{margin:0}
+.case3-shots .zoom{aspect-ratio:3/4;background:#F7F5F0}
+.case3-shots .zoom img{height:100%;object-fit:cover;object-position:top}
+.case3-shots .zoom.fit img{object-fit:contain}
+.case3-shots .zoom.msgbg{background:#D6DBD5}
+.case3-shots .zoom.pinkbg{background:#F1E4E1}
+.case3-shots .zoom.whitebg{background:#fff}
+.case3-shots.free .zoom{aspect-ratio:auto;background:#fff}
+.case3-shots.free .zoom img{height:auto}
+.case3-shots figcaption{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}
+.ops-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.ops-cap{font-size:12.5px;color:#4d4d48;line-height:1.8;margin-top:10px}
+.ops-text{max-width:800px;font-size:14.5px;color:#4d4d48;line-height:2.05;margin-top:32px}
+@media(max-width:900px){
+  .ov3,.case3{gap:36px}
+}
+@media(max-width:768px){
+  .ov3{grid-template-columns:minmax(0,1fr);gap:24px}
+  .case3{grid-template-columns:minmax(0,1fr);gap:20px;padding:40px 0}
+  .case3.rev .case3-text{order:0}
+  .ops-grid.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  .case3-shots{gap:12px}
+}
+</style>
 </head>
 <body>
 <header class="subpage-header"><div class="wrap nav"><a href="index.html#works" class="logo">Caori<span class="sm"> | Portfolio</span></a><nav class="nav-links"><a href="index.html#works">Works一覧</a><a href="index.html#contact">Contact</a></nav></div></header>
@@ -841,147 +889,65 @@ details.expect>summary:focus-visible{outline:2px solid var(--gold);outline-offse
 <h1>集客・販促型のLINE構築</h1>
 <p class="d-tool">LINE公式アカウント × Lステップ</p>
 <div class="d-lead">
-<p>架空のスイーツカフェを想定し、友だち追加後のステップ配信と好きなスイーツのアンケートを組み合わせて、好みに合ったメニュー紹介から季節限定メニューやクーポンへつなげる仕組みを構築しました。</p>
+<p>架空のスイーツカフェを想定し、お客様の好みに合わせた情報を届けて、季節限定メニューやクーポンでの来店につなげる仕組みを設計・構築しました。</p>
 </div>
-<ul class="d-can" aria-label="この事例で構築したもの"><li>ステップ配信</li><li>アンケート×タグ分岐</li><li>メニュー紹介・クーポン導線</li><li>運用計画・分析</li></ul>
 <p class="d-scope">※本事例は架空店舗を想定した自主制作です。LINE公式アカウントおよびLステップを使用し、導線設計・構築・動作検証を行いました。実店舗での導入・運用実績ではありません。</p>
 <div class="d-actions">
-<a class="d-demo-link" href="#live-demo">実際に体験する <span aria-hidden="true">↓</span></a>
 <a class="subpage-back" href="works-line.html">← LINE構築・運用の一覧に戻る</a>
 </div>
 </div>
 </section>
 
 <!-- 01 -->
-<section class="dsec alt" id="system-flow">
+<section class="dsec alt" id="overview">
 <div class="wrap">
-<div class="dsec-head"><span class="dsec-num">01</span><div><p class="dsec-en">System Flow</p><h2 class="dsec-ja">導線の全体像</h2></div></div>
-<p class="dsec-lead">経過時間で届くステップ配信と、アンケートの回答に応じて届くメッセージを、季節限定メニューへの誘導に集約しています。</p>
-<div class="flow" role="figure" aria-label="友だち追加から季節限定メニュー・クーポンへの導線フロー図">
-<div class="flow-title"><span>CUSTOMER ENGAGEMENT &amp; PROMOTION</span><strong>友だち追加から販促導線までの流れ</strong></div>
-
-<div class="flow-main">
-<div class="fstep"><b>友だち追加</b><small>LINE公式アカウント</small></div>
-<div class="farrow" aria-hidden="true"></div>
-<div class="fstep plain"><span class="when">友だち追加時に自動開始</span><b>新規友だち向けステップ配信</b><small>Lステップのシナリオ配信（経過時間で配信）</small></div>
-<div class="farrow" aria-hidden="true"></div>
+<div class="dsec-head"><span class="dsec-num">01</span><div><p class="dsec-en">Overview</p><h2 class="dsec-ja">制作概要</h2></div></div>
+<div class="ov3">
+<div class="ov3-img"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/mockup.webp" alt="mimi caféのLINEトーク画面とリッチメニューの表示イメージ" loading="lazy"></button></figure></div>
+<div class="ov3-body">
+<p class="ov3-concept">好みを知って、<br>来店のきっかけを届けるLINEへ。</p>
+<p class="ov3-text">季節のフルーツを使ったスイーツが楽しめるカフェを想定しました。友だち追加をきっかけにお客様の好みを知り、一人ひとりに合ったおすすめを届けることで、来店につなげることを目指しています。</p>
+<dl class="ov3-spec"><dt>店舗設定</dt><dd>架空のスイーツカフェ</dd><dt>制作の目的</dt><dd>季節限定メニューの認知と来店の促進</dd><dt>使用ツール</dt><dd>LINE公式アカウント、Lステップ、Canva</dd></dl>
 </div>
-
-<div class="flow-wide">
-<div class="ftimeline">
-<div class="fstep"><span class="when">STEP 1</span><b>登録直後</b><small>あいさつ・アンケートのご案内</small></div>
-<div class="fstep"><span class="when">STEP 2</span><b>1日後</b><small>おすすめスイーツのご紹介</small></div>
-<div class="fstep"><span class="when">STEP 3</span><b>3日後</b><small>季節限定スイーツのお知らせ</small></div>
-</div>
-</div>
-
-<div class="flow-divider"><span>STEP 1 のアンケートから分岐する配信</span></div>
-
-<div class="flow-main">
-<div class="fstep plain"><b>好きなスイーツのアンケート</b><small>ケーキ／パフェ／焼き菓子から1つを選んで回答</small></div>
-<div class="fbranch-stem" aria-hidden="true"></div>
-</div>
-<div class="fbranch three">
-<div class="fbranch-item"><div>ケーキ派<small>タグ付与</small></div></div>
-<div class="fbranch-item"><div>パフェ派<small>タグ付与</small></div></div>
-<div class="fbranch-item"><div>焼き菓子派<small>タグ付与</small></div></div>
-</div>
-<div class="fbranch three fbranch-sub">
-<div class="fbranch-item"><div class="msg">好み別の<br>おすすめ配信</div></div>
-<div class="fbranch-item"><div class="msg">好み別の<br>おすすめ配信</div></div>
-<div class="fbranch-item"><div class="msg">好み別の<br>おすすめ配信</div></div>
-</div>
-<div class="fmerge" aria-hidden="true"></div>
-<div class="flow-main">
-<div class="fstep key"><b>季節限定メニュー紹介ページ</b><small>各メッセージ内のリンクから誘導</small></div>
-</div>
-
-<div class="flow-divider"><span>いつでも使える導線</span></div>
-
-<div class="frich">
-<p class="frich-label">リッチメニュー</p>
-<ul>
-<li>季節限定いちごスイーツ</li>
-<li>クーポン</li>
-<li>メニュー</li>
-<li>アクセス</li>
-</ul>
-<p class="frich-note">トーク画面の下部に常に表示し、季節限定メニュー・友だち限定クーポン・メニュー・アクセスへの入口を用意しました。</p>
-</div>
-
-<p class="flow-foot">※ステップ配信は友だち追加からの経過時間で届き、アンケートの回答内容には左右されません。好みに合わせたメッセージは、ステップ配信とは別に、アンケートの回答に応じて届きます。</p>
 </div>
 </div>
 </section>
 
 <!-- 02 -->
-<section class="dsec" id="features">
+<section class="dsec" id="works">
 <div class="wrap">
-<div class="dsec-head"><span class="dsec-num">02</span><div><p class="dsec-en">Features</p><h2 class="dsec-ja">主な機能</h2></div></div>
-<div class="feat-list-wrap">
-<div class="feat">
-<div class="feat-text"><p class="feat-num">01</p><h3>リッチメニュー</h3><p class="feat-desc">季節限定スイーツを大きく見せるバナーと、クーポン・メニュー・アクセスの3ボタン。淡いピンクで、カフェのやさしい世界観をそろえました。</p></div>
-<div class="feat-shots free"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/mockup.webp" alt="mimi caféのLINEトーク画面とリッチメニューの表示イメージ" loading="lazy"></button><figcaption>使用イメージ</figcaption></figure><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/richmenu.webp" alt="リッチメニュー。上段に季節限定いちごスイーツのバナー、下段にクーポン、メニュー、アクセスの3ボタン" loading="lazy"></button><figcaption>リッチメニュー（バナー＋3ボタン）</figcaption></figure></div>
+<div class="dsec-head"><span class="dsec-num">02</span><div><p class="dsec-en">Works &amp; Ideas</p><h2 class="dsec-ja">構築事例・工夫したポイント</h2></div></div>
+<div class="case3-list">
+<div class="case3">
+<div class="case3-text"><p class="case3-num">01</p><h3>店舗の世界観に合わせたリッチメニュー</h3><p class="case3-desc">季節限定スイーツを上段いっぱいの写真で見せ、下段にはクーポン・メニュー・アクセスの入口をまとめました。商品写真の色に合わせた淡いピンクで、カフェのやさしい世界観をそろえています。</p></div>
+<div class="case3-shots one free"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/richmenu.webp" alt="リッチメニュー。上段に季節限定いちごスイーツのバナー、下段にクーポン、メニュー、アクセスの3ボタン" loading="lazy"></button><figcaption>リッチメニュー（バナー＋3ボタン）</figcaption></figure></div>
 </div>
-<div class="feat">
-<div class="feat-text"><p class="feat-num">02</p><h3>新規友だち向けステップ配信</h3><p class="feat-desc">友だち追加の直後から3日間で3通を自動配信します。1通目でアンケートに案内し、好みを知るきっかけをつくります。</p><ul class="feat-list"><li><b>直後</b>あいさつ・アンケートのご案内</li><li><b>1日後</b>おすすめスイーツのご紹介</li><li><b>3日後</b>季節限定スイーツのお知らせ</li></ul><details class="feat-admin"><summary>管理画面を見る</summary><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/admin-scenario.webp" alt="Lステップのシナリオ編集画面。開始直後、1日後、3日後の3通のメッセージと到達人数" loading="lazy"></button><figcaption>シナリオ配信の設定（開始直後・1日後・3日後）</figcaption></figure></details></div>
-<div class="feat-shots one"><figure class="shot"><button class="zoom fit pinkbg" type="button"><img src="work/images/line/cafe/greeting.webp" alt="友だち追加直後に届くあいさつメッセージ。好きなスイーツのアンケートへの案内。アンケートのURLはマスキング済み" loading="lazy"></button><figcaption>登録直後のあいさつ</figcaption></figure></div>
+<div class="case3 rev">
+<div class="case3-text"><p class="case3-num">02</p><h3>アンケートを活用した顧客分類</h3><p class="case3-desc">友だち追加の直後に、あいさつとあわせて好きなスイーツのアンケートを案内します。質問は1問、タップするだけで答えられる形にして、回答のハードルを下げました。</p><p class="case3-note">※アンケートのURLはマスキングしています。</p></div>
+<div class="case3-shots"><figure class="shot"><button class="zoom fit pinkbg" type="button"><img src="work/images/line/cafe/greeting.webp" alt="友だち追加直後に届くあいさつメッセージ。アンケートのURLはマスキング済み" loading="lazy"></button><figcaption>友だち追加直後のあいさつ</figcaption></figure><figure class="shot"><button class="zoom fit whitebg" type="button"><img src="work/images/line/cafe/survey.webp" alt="アンケートの回答フォーム。あなたの好きなスイーツは？ ケーキ、パフェ、焼き菓子から1つを選択" loading="lazy"></button><figcaption>1問だけのアンケート</figcaption></figure></div>
 </div>
-<div class="feat">
-<div class="feat-text"><p class="feat-num">03</p><h3>アンケート×タグ分岐</h3><p class="feat-desc">好きなスイーツを1問で聞き、ケーキ派・パフェ派・焼き菓子派のタグを付けて、好みに合ったメニューを届けます。</p><p class="feat-note">※メッセージ内のリンクURLはマスキングしています。</p><details class="feat-admin"><summary>管理画面を見る</summary><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/admin-tags.webp" alt="Lステップのタグ管理画面。フォルダ「mimi café｜スイーツの好み」に焼き菓子派、パフェ派、ケーキ派の3つのタグ" loading="lazy"></button><figcaption>タグ管理「スイーツの好み」（3つのタグ）</figcaption></figure></details></div>
-<div class="feat-shots free"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/survey.webp" alt="アンケートの回答フォーム。あなたの好きなスイーツは？ ケーキ、パフェ、焼き菓子から1つを選択" loading="lazy"></button><figcaption>1問だけのアンケート</figcaption></figure><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/msg-parfait.webp" alt="パフェ派へのメッセージ。いちごパフェの紹介と季節のスイーツメニューへのリンク。URLはマスキング済み" loading="lazy"></button><figcaption>パフェ派へのメッセージ</figcaption></figure></div>
+<div class="case3">
+<div class="case3-text"><p class="case3-num">03</p><h3>お客様の好みに合わせた情報配信</h3><p class="case3-desc">回答に合わせて、ケーキ・パフェ・焼き菓子それぞれのおすすめメニューを届けます。「〇〇がお好きなんですね」と回答を受け止める一言を添え、自分宛ての案内だと感じてもらえるよう工夫しました。</p><p class="case3-note">※メッセージ内のURLはマスキングしています。</p></div>
+<div class="case3-shots one free"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/msg-parfait.webp" alt="パフェが好きと回答した方へのメッセージ。いちごパフェの紹介と季節のスイーツメニューへのリンク。URLはマスキング済み" loading="lazy"></button><figcaption>パフェが好きな方へのメッセージ</figcaption></figure></div>
 </div>
-<div class="feat">
-<div class="feat-text"><p class="feat-num">04</p><h3>メニュー紹介・クーポン導線</h3><p class="feat-desc">メッセージのリンクから季節限定メニュー紹介ページへ。リッチメニューには友だち限定クーポンを用意しました。</p><p class="feat-link"><a class="work-link" href="https://caoriwork.github.io/mimi-cafe-menu/" target="_blank" rel="noopener">メニュー紹介ページを見る <span class="arrow" aria-hidden="true">↗</span></a></p><p class="feat-note">※クーポンとメニュー紹介ページは架空店舗のサンプルです。</p></div>
-<div class="feat-shots"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/menu-page.webp" alt="季節限定メニュー紹介ページ。いちごの贅沢パフェ、いちごのショートケーキ、焼き菓子セットと店舗紹介" loading="lazy"></button><figcaption>季節限定メニュー紹介ページ</figcaption></figure><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/coupon.webp" alt="LINE公式アカウントの友だち限定10%OFFクーポン。SAMPLE 架空店舗の表記入り" loading="lazy"></button><figcaption>友だち限定クーポン（サンプル）</figcaption></figure></div>
+<div class="case3 rev">
+<div class="case3-text"><p class="case3-num">04</p><h3>季節限定メニューやクーポンへの誘導</h3><p class="case3-desc">どのメッセージからも、季節限定メニューの紹介ページへ進めるようにしました。リッチメニューには友だち限定クーポンを用意し、「見て選ぶ」と「お得に来店する」の両方から後押しします。</p><p class="case3-link"><a class="work-link" href="https://caoriwork.github.io/mimi-cafe-menu/" target="_blank" rel="noopener">メニュー紹介ページを見る <span class="arrow" aria-hidden="true">↗</span></a></p><p class="case3-note">※クーポンとメニュー紹介ページは架空店舗のサンプルです。</p></div>
+<div class="case3-shots"><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/menu-page.webp" alt="季節限定メニュー紹介ページ。いちごの贅沢パフェ、いちごのショートケーキ、焼き菓子セットと店舗紹介" loading="lazy"></button><figcaption>季節限定メニュー紹介ページ</figcaption></figure><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/coupon.webp" alt="LINE公式アカウントの友だち限定10%OFFクーポン。SAMPLE 架空店舗の表記入り" loading="lazy"></button><figcaption>友だち限定クーポン（サンプル）</figcaption></figure></div>
 </div>
 </div>
-<p class="feat-verified">すべての機能は、テスト用のLINEアカウントで動作を確認しています。</p>
 </div>
 </section>
 
 <!-- 03 -->
 <section class="dsec alt" id="operation">
 <div class="wrap">
-<div class="dsec-head"><span class="dsec-num">03</span><div><p class="dsec-en">Operation Support</p><h2 class="dsec-ja">運用サポート</h2></div></div>
+<div class="dsec-head"><span class="dsec-num">03</span><div><p class="dsec-en">Operation Support</p><h2 class="dsec-ja">運用・分析・改善サポート</h2></div></div>
 <p class="dsec-lead">構築後の運用も想定し、月間配信計画と月次分析レポートのサンプルを作成しました。</p>
-<div class="ops-grid">
-<div class="ops-card"><p class="ops-label">Monthly Plan</p><h3>月間配信計画</h3><div class="op-cal"><div class="op-cal-head"><b>2026.12</b><span>想定ケース</span></div><table><caption class="sr-only">2026年12月の配信予定カレンダー</caption><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th class="sat" scope="col">土</th><th class="sun" scope="col">日</th></tr></thead><tbody><tr><td></td><td>1</td><td>2</td><td>3</td><td class="on"><span aria-label="12月4日 配信予定">4</span></td><td class="sat">5</td><td class="sun">6</td></tr><tr><td>7</td><td>8</td><td>9</td><td>10</td><td class="on"><span aria-label="12月11日 配信予定">11</span></td><td class="sat">12</td><td class="sun">13</td></tr><tr><td>14</td><td>15</td><td>16</td><td>17</td><td class="on"><span aria-label="12月18日 配信予定">18</span></td><td class="sat">19</td><td class="sun">20</td></tr><tr><td>21</td><td>22</td><td>23</td><td>24</td><td class="on"><span aria-label="12月25日 配信予定">25</span></td><td class="sat">26</td><td class="sun">27</td></tr><tr><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr></tbody></table></div><ul class="ops-mini"><li><b>12/4</b>冬の季節限定スイーツ紹介</li><li><b>12/11</b>好みに合わせたおすすめ</li><li><b>12/18</b>友だち限定クーポン</li><li><b>12/25</b>年末のごあいさつ</li></ul></div>
-<div class="ops-card"><p class="ops-label">Monthly Report</p><h3>月次分析レポート</h3><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/cafe-monthly-report.webp" alt="2026年12月の月次分析レポート。新規友だち追加数、メニュー紹介クリック人数、新規ブロック数、クリック率、クーポン利用率、アンケート回答率と前月比較" loading="lazy"></button><figcaption class="op-zoom-hint">クリックで全体を拡大表示</figcaption></figure><p class="ops-note">Googleスプレッドシートでクリック率やクーポン利用率を整理。※練習用の仮想データ</p></div>
-<div class="ops-card"><p class="ops-label">Key Findings</p><h3>レポートから読み取ったこと</h3><div class="op-find"><ul><li>新規友だち追加数が前月比30％増加</li><li>メニュー紹介クリック率は40％で横ばい</li><li>クーポン利用率の低下（20％→15％）が改善課題</li></ul></div><p class="ops-note">次月は、好み別の商品紹介とクーポン案内を組み合わせる改善を提案しています。</p></div>
+<div class="ops-grid two">
+<div class="ops-card"><p class="ops-label">Monthly Plan</p><h3>月間配信計画</h3><div class="op-cal"><div class="op-cal-head"><b>2026.12</b><span>想定ケース</span></div><table><caption class="sr-only">2026年12月の配信予定カレンダー</caption><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th class="sat" scope="col">土</th><th class="sun" scope="col">日</th></tr></thead><tbody><tr><td></td><td>1</td><td>2</td><td>3</td><td class="on"><span aria-label="12月4日 配信予定">4</span></td><td class="sat">5</td><td class="sun">6</td></tr><tr><td>7</td><td>8</td><td>9</td><td>10</td><td class="on"><span aria-label="12月11日 配信予定">11</span></td><td class="sat">12</td><td class="sun">13</td></tr><tr><td>14</td><td>15</td><td>16</td><td>17</td><td class="on"><span aria-label="12月18日 配信予定">18</span></td><td class="sat">19</td><td class="sun">20</td></tr><tr><td>21</td><td>22</td><td>23</td><td>24</td><td class="on"><span aria-label="12月25日 配信予定">25</span></td><td class="sat">26</td><td class="sun">27</td></tr><tr><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr></tbody></table></div><p class="ops-cap">週末の来店を後押しできるよう、金曜日に配信を計画しました（想定ケース）。</p></div>
+<div class="ops-card"><p class="ops-label">Monthly Report</p><h3>月次分析レポート</h3><figure class="shot"><button class="zoom" type="button"><img src="work/images/line/cafe/cafe-monthly-report.webp" alt="2026年12月の月次分析レポート。友だち追加数、メニュー紹介クリック人数、クリック率、クーポン利用率、アンケート回答率と前月比較" loading="lazy"></button><figcaption class="op-zoom-hint">クリックで全体を拡大表示</figcaption></figure><p class="ops-cap">クリック率やクーポン利用率を前月と比較し、改善策を提案する形にしました。※練習用の仮想データ</p></div>
 </div>
-<p class="ops-cycle"><b>改善の進め方</b><span>課題の発見</span><i>→</i><span>原因の仮説</span><i>→</i><span>改善施策</span><i>→</i><span>翌月の効果検証</span></p>
-</div>
-</section>
-
-<!-- 04 -->
-<section class="dsec" id="live-demo">
-<div class="wrap">
-<div class="dsec-head"><span class="dsec-num">04</span><div><p class="dsec-en">Live Demo</p><h2 class="dsec-ja">実際に体験できるLINEアカウント</h2></div></div>
-<p class="dsec-lead">デモアカウントを友だち追加すると、ステップ配信やアンケート、リッチメニューを実際に体験できます。</p>
-
-<div class="demo">
-<div class="demo-qr">
-<div class="demo-pc">
-<img src="work/images/line/cafe/cafe-qr.png" alt="mimi café デモアカウントの友だち追加用QRコード" width="240" height="240" loading="lazy">
-<p>PCからご覧の方は、LINEアプリでQRコードを読み取ってください。</p>
-</div>
-<div class="demo-sp">
-<a class="demo-line-btn" href="https://lin.ee/tZqqGTJ" target="_blank" rel="noopener">LINEでデモを体験する <span class="arrow" aria-hidden="true">→</span></a>
-<p>スマートフォンからはボタンをタップしてください。</p>
-</div>
-</div>
-<div>
-<h3>ご利用前にお読みください</h3>
-<ul class="demo-notes">
-<li>架空店舗のデモアカウントです。</li>
-<li>実際の商品販売や店舗営業は行っていません。</li>
-<li>クーポンはサンプルのため、実際にはご利用いただけません。</li>
-<li>実際の個人情報は入力しないでください。</li>
-<li>友だち追加やアンケートの操作に応じて、自動メッセージが配信されます。</li>
-</ul>
-</div>
-</div>
+<p class="ops-text">事務の仕事で数字の集計や報告に携わってきた経験を活かし、見るだけで状況と次の打ち手が分かる資料づくりを意識しています。</p>
 </div>
 </section>
 
