@@ -316,6 +316,32 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 @media(max-width:900px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.price{margin-top:48px;padding:32px 20px 28px}.price-cta .btn{padding:14px 16px;letter-spacing:.04em;font-size:15px;white-space:nowrap}}
 @media(max-width:480px){.price-grid{grid-template-columns:minmax(0,1fr)}.price-name{min-height:0}}
+/* readability & works polish */
+:root{--muted:#66665F;--gold-text:#8A6E3F}
+.sec-ja{font-size:13px;color:var(--gold-text)}
+.case{grid-template-columns:1.3fr 1fr}.case.reverse{grid-template-columns:1fr 1.3fr}
+.case-label,.case dt,.work-cat,.svc-sub,.category-tile .category-action{color:var(--gold-text)}
+.case h3 small{font-size:13px}
+.category-preview.single{grid-template-columns:1fr;height:auto}
+.category-preview.single img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center}
+.category-tools span{font-size:12.5px;color:var(--gold-text)}
+.price-unit{font-size:13.5px}
+.price-sub{font-size:13px;color:#4d4d48}
+.price-note small{font-size:13px}
+.ci small{font-size:13px;color:rgba(255,255,255,.75)}
+.category-tile-last{grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}
+.category-tools{margin:2px 0 18px}
+.category-tile h3{word-break:keep-all}
+@media(max-width:768px){
+  .case,.case.reverse{grid-template-columns:1fr}
+  .category-tile-last{width:100%}
+  .service-grid{gap:16px}
+  .svc{padding:26px 22px 22px}
+  .svc-num{font-size:24px;margin-bottom:8px}
+  .svc-sub{margin-bottom:12px}
+  .svc-list li{padding:7px 0 7px 18px}
+  .svc-list li::before{top:16px}
+}
 </style>
 </head>
 <body>
@@ -370,15 +396,15 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 <section class="section works-section" id="works">
 <div class="wrap">
 <div class="sec-head reveal"><span class="sec-en">Works</span><span class="sec-ja">制作・作品例</span></div>
-<article class="case reveal"><div class="case-img natural"><img alt="請求業務チェック体制の改善提案書" loading="lazy" src="work/images/ppt-gallery/billing-01.jpg"/></div><div class="case-body"><p class="case-label">Featured Case 01｜Business Document</p><h3>請求業務チェック体制の改善提案<br/><small>実務経験をもとにした改善事例（社名などは伏せています）</small></h3><dl><dt>目的</dt><dd>上司に改善策を提案し、導入の判断をしてもらう</dd><dt>課題</dt><dd>確認漏れが多く、担当者によって確認のやり方がばらばらだった</dd><dt>工夫</dt><dd>AIを活用してチェック用のスプレッドシートを作り、確認の手順を統一。上司が判断しやすいよう、課題・改善策・導入後の効果を1つの資料にまとめました。</dd><dt>結果</dt><dd><strong>誤請求が月平均2件から0件に。</strong>確認にかかる作業時間も短縮されました。</dd></dl><div class="case-links"><a class="work-link" href="work/teiansyo.html">提案資料を見る <span class="arrow">→</span></a></div></div></article>
-<article class="case reverse reveal"><div class="case-img"><img alt="ヘアサロン「Natural Beauty Salon」のLP制作サンプル" loading="lazy" src="work/images/lp_natural_beauty_salon.webp"/></div><div class="case-body"><p class="case-label">Featured Case 02｜Landing Page × LINE</p><h3>ヘアサロンの新規予約LP<br/><small>架空店舗の制作サンプル</small></h3><dl><dt>目的</dt><dd>はじめてのお客様の来店予約を増やす</dd><dt>課題</dt><dd>よくある構成と言葉のままでは、ほかのサロンとの違いが伝わらない</dd><dt>工夫</dt><dd>話の軸を「乾かすだけで決まる髪」の1本に絞り、悩み → 理由 → 実例 → 予約の流れで構成。初回オファーを最初の画面に置き、スマホでは予約ボタンを画面下に固定しました。</dd><dt>デザイン</dt><dd>見出しに明朝体と縦書きを使い、落ち着いた日本のサロンらしさを表現しました。</dd><dt>LINE連動</dt><dd>LPとLINE公式アカウントのデザインを統一し、友だち追加から予約までの導線を設計・構築しました。予約機能や自動配信の設定・動作検証も行っています。</dd></dl><div class="case-links"><a class="work-link" href="works-lp.html">LP作品を見る <span class="arrow">→</span></a><a class="work-link" href="works-line-salon.html">LINE構築事例を見る <span class="arrow">→</span></a></div></div></article>
+<article class="case reveal"><div class="case-img natural"><img alt="請求業務チェック体制の改善提案書" loading="lazy" src="work/images/ppt-gallery/billing-01.jpg"/></div><div class="case-body"><p class="case-label">Featured Case 01｜Business Document</p><h3>請求業務チェック体制の改善提案<br/><small>実務経験をもとにした改善事例（社名などは伏せています）</small></h3><dl><dt>課題</dt><dd>確認漏れが多く、担当者によって確認のやり方がばらばらだった</dd><dt>工夫</dt><dd>AIを活用してチェック用のスプレッドシートを作り、確認の手順を統一。課題・改善策・効果を1つの提案資料にまとめました。</dd><dt>結果</dt><dd><strong>誤請求が月平均2件から0件に。</strong>確認にかかる作業時間も短縮されました。</dd></dl><div class="case-links"><a class="work-link" href="work/teiansyo.html">提案資料を見る <span class="arrow">→</span></a></div></div></article>
+<article class="case reverse reveal"><div class="case-img"><img alt="ヘアサロン「Natural Beauty Salon」のLP制作サンプル" loading="lazy" src="work/images/lp_natural_beauty_salon.webp"/></div><div class="case-body"><p class="case-label">Featured Case 02｜Landing Page × LINE</p><h3>ヘアサロンの新規予約LP<br/><small>架空店舗の制作サンプル</small></h3><dl><dt>課題</dt><dd>よくある構成と言葉のままでは、ほかのサロンとの違いが伝わらない</dd><dt>工夫</dt><dd>話の軸を「乾かすだけで決まる髪」の1本に絞り、悩み → 理由 → 実例 → 予約の流れで構成。明朝体と縦書きで、落ち着いたサロンらしさを表現しました。</dd><dt>LINE連携</dt><dd>LPとLINE公式アカウントのデザインを統一し、友だち追加から予約までの導線を設計しました。</dd></dl><div class="case-links"><a class="work-link" href="works-lp.html">LP作品を見る <span class="arrow">→</span></a><a class="work-link" href="works-line-salon.html">LINE構築事例を見る <span class="arrow">→</span></a></div></div></article>
 <p class="works-sub reveal">カテゴリー別の作品一覧</p>
 <div class="category-grid">
-<a class="category-tile reveal" href="works-slides.html"><div class="category-preview"><img alt="承認フローの図解スライド" loading="lazy" src="work/images/work-approval-flow.webp"/><img alt="業務改善の効果をまとめたスライド" loading="lazy" src="work/images/work-improvement-effect.webp"/></div><div class="category-tile-body"><p class="work-cat">Presentation &amp; Slide Design</p><h3>資料・スライド・図解制作</h3><p>セミナー資料、業務フロー、データ比較、各種図解など。</p><span class="category-action">作品一覧を見る →</span></div></a>
-<a class="category-tile reveal" href="works-documents.html"><div class="category-preview"><img alt="業務改善提案書" loading="lazy" src="work/images/work-teiansyo.jpg"/><img alt="Instagram運用マニュアル" loading="lazy" src="work/images/work-instagram-manual.jpg"/></div><div class="category-tile-body"><p class="work-cat">Business Documents</p><h3>業務資料・マニュアル</h3><p>業務改善提案書、運用マニュアルなど。</p><span class="category-action">作品一覧を見る →</span></div></a>
+<a class="category-tile reveal" href="works-slides.html"><div class="category-preview single"><img alt="業務改善の導入効果をまとめたスライド" loading="lazy" src="work/images/work-improvement-effect.webp"/></div><div class="category-tile-body"><p class="work-cat">Presentation &amp; Slide Design</p><h3>資料・スライド・図解制作</h3><p>セミナー資料やサービス紹介、業務フローの図解など、見せて伝えるスライド資料。</p><span class="category-action">作品一覧を見る →</span></div></a>
+<a class="category-tile reveal" href="works-documents.html"><div class="category-preview single"><img alt="Instagram投稿運用マニュアルの本文ページ" loading="lazy" src="work/images/ppt-gallery/instagram-02.jpg"/></div><div class="category-tile-body"><p class="work-cat">Business Documents</p><h3>業務資料・マニュアル</h3><p>改善提案書や運用マニュアルなど、社内で読んで判断・実行するための業務資料。</p><span class="category-action">作品一覧を見る →</span></div></a>
 <a class="category-tile reveal" href="works-ads.html"><div class="category-preview"><img alt="スキンケア商品の広告バナー" loading="lazy" src="work/images/ad_lumea-a.webp"/><img alt="Instagramカルーセル投稿制作" loading="lazy" src="work/images/instagram/vol20/1.png"/></div><div class="category-tile-body"><p class="work-cat">Advertising &amp; Banner Design</p><h3>SNS・広告デザイン</h3><p>広告・バナー・SNS向けクリエイティブの制作例。</p><span class="category-action">作品一覧を見る →</span></div></a>
 <a class="category-tile reveal" href="works-lp.html"><div class="category-preview"><img alt="ヘアサロンのLP制作サンプル" loading="lazy" src="work/images/lp_natural_beauty_salon.webp"/><img alt="自作ポートフォリオサイト" loading="lazy" src="work/images/portfolio-website-preview.webp"/></div><div class="category-tile-body"><p class="work-cat">Landing Page</p><h3>LP・Webデザイン</h3><p>サービスや店舗の魅力を伝えるLP制作サンプル。</p><span class="category-action">作品一覧を見る →</span></div></a>
-<a class="category-tile category-tile-wide reveal" href="works-line.html"><div class="category-preview"><img alt="美容サロンのLINE公式アカウント表示イメージ" loading="lazy" src="work/images/line-richmenu-salon-mockup.webp"/><img alt="スイーツカフェのLINE公式アカウント表示イメージ" loading="lazy" src="work/images/line-richmenu-cafe-mockup.webp"/></div><div class="category-tile-body"><p class="work-cat">LINE Setup &amp; Operation</p><h3>LINE公式アカウント構築・運用</h3><p>架空店舗を想定した自主制作の構築事例。予約・アンケート導線や自動配信の設定から、運用計画・分析まで。</p><div class="category-tools"><span>LINE公式アカウント</span><span>Lステップ</span><span>エルメ</span></div><span class="category-action">構築事例を見る →</span></div></a>
+<a class="category-tile category-tile-last reveal" href="works-line.html"><div class="category-preview"><img alt="美容サロンのLINE公式アカウント表示イメージ" loading="lazy" src="work/images/line-richmenu-salon-mockup.webp"/><img alt="スイーツカフェのLINE公式アカウント表示イメージ" loading="lazy" src="work/images/line-richmenu-cafe-mockup.webp"/></div><div class="category-tile-body"><p class="work-cat">LINE Setup &amp; Operation</p><h3>LINE公式アカウント<wbr/>構築・運用</h3><p>架空店舗を想定した自主制作の構築事例。予約・アンケート導線や自動配信の設定から、運用計画・分析まで。</p><div class="category-tools"><span>LINE公式アカウント</span><span>Lステップ</span><span>エルメ</span></div><span class="category-action">構築事例を見る →</span></div></a>
 </div>
 </div>
 </section>
@@ -395,15 +421,15 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 </div>
 <div class="svc reveal">
 <span class="svc-num">02</span>
-<h3 class="svc-title">LINE公式アカウント<wbr/>構築・運用サポート</h3>
-<p class="svc-sub">LINE Setup &amp; Operation Support</p>
-<ul class="svc-list"><li>基本設定・リッチメニュー制作</li><li>予約・アンケート導線、自動配信の設定</li><li>既存アカウントの配信設定・運用管理</li><li>データ集計・改善提案のサポート</li></ul>
-</div>
-<div class="svc reveal">
-<span class="svc-num">03</span>
 <h3 class="svc-title">業務整理・<wbr/>バックオフィス支援</h3>
 <p class="svc-sub">Operations &amp; Back Office</p>
 <ul class="svc-list"><li>業務フロー整理・マニュアル作成</li><li>タスク・スケジュール管理</li><li>メール対応・各種事務サポート</li></ul>
+</div>
+<div class="svc reveal">
+<span class="svc-num">03</span>
+<h3 class="svc-title">LINE公式アカウント<wbr/>構築・運用サポート</h3>
+<p class="svc-sub">LINE Setup &amp; Operation Support</p>
+<ul class="svc-list"><li>基本設定・リッチメニュー制作</li><li>予約・アンケート導線、自動配信の設定</li><li>既存アカウントの配信設定・運用管理</li><li>データ集計・改善提案のサポート</li></ul>
 </div>
 <div class="svc reveal">
 <span class="svc-num">04</span>
@@ -416,8 +442,8 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55);text-align:center
 <div class="price-head"><p class="price-en">Price Guide</p><h3 class="price-ja">料金の目安</h3></div>
 <div class="price-grid">
 <div class="price-item"><p class="price-name">資料・スライド・<wbr>図解制作</p><p class="price-val">1,500<span>円〜</span></p><p class="price-unit">スライド1ページ</p></div>
-<div class="price-item"><p class="price-name">LINE公式アカウント<wbr>構築・運用サポート</p><p class="price-val">20,000<span>円〜</span></p><p class="price-unit">基本構築</p><p class="price-sub">運用サポート：月額10,000円〜</p></div>
 <div class="price-item"><p class="price-name">業務整理・<wbr>バックオフィス支援</p><p class="price-val">2,000<span>円〜</span></p><p class="price-unit">1時間</p></div>
+<div class="price-item"><p class="price-name">LINE公式アカウント<wbr>構築・運用サポート</p><p class="price-val">20,000<span>円〜</span></p><p class="price-unit">基本構築</p><p class="price-sub">運用サポート：<span class="nb">月額10,000円〜</span></p></div>
 <div class="price-item"><p class="price-name">Web・<wbr>クリエイティブ制作</p><p class="price-val">2,000<span>円〜</span></p><p class="price-unit">バナー・SNS画像1点</p><p class="price-sub">LP制作は個別にお見積り</p></div>
 </div>
 <p class="price-note">ご依頼内容や業務範囲に応じてお見積りいたします。ご予算についてもお気軽にご相談ください。<small>※LINE公式アカウント・各拡張ツールの利用料金は、別途お客様のご負担となります。</small></p>
